@@ -15,11 +15,11 @@ The outcome of this exercise is a new plan – NOT code. The plan should be save
 Create the directory if it does not exist.
 
 After all questions are answered, determine the smallest possible set of changes that can be made to the codebase to bring the plan into alignment with the domain model and the project's language.
-The tasks in the task list need to be grouped into logical units that can be easily reviewed and merged. 
+Organize the task list into named groups, each under its own heading: a group bundles related tasks into a logical unit that can be reviewed and merged on its own.
 
 For each of the tasks, provide a concise description of the change and its rationale. 
 
-Use a numbered list to list the changes so that they can be easily referenced in the future.
+Use a numbered list to list the changes, numbered continuously across groups, so that they can be easily referenced in the future.
 
 The resulting plan should start with the original goals of the larger task.
 

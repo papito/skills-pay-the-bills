@@ -5,13 +5,13 @@ execution:
   # Applies only with a VCS; otherwise commits are skipped for the run.
   # Allowed:
   #   never           — Do not commit.
-  #   after_each_task — Commit each approved task and any final review fixes.
-  #   after_all_tasks — Commit once after all required work is complete.
-  commit: after_each_task
+  #   after_each_group — Commit each completed group of related tasks and any final review fixes.
+  #   after_all_tasks  — Commit once after all required work is complete.
+  commit: after_each_group
 
   reviews:
     # Each flag independently accepts true or false.
-    after_each_task: true
+    after_each_group: true
     entire_plan: true
 
     # Name of an available code review skill; used when either flag above is true.
