@@ -173,6 +173,7 @@ For each group, in plan order:
     4. Apply the mode's task approval. If the user requests changes, apply them, rerun checks, retake the snapshot, and present again.
 2. If per-group reviews are enabled, review the group's changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
 3. If the commit policy is `after_each_group`, commit.
+4. Report on the timing: When the group execution started and how long it took. When the plan execution started and how long it's been.
 
 After all tasks:
 1. If the holistic review is enabled, review all plan changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
