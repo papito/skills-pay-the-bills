@@ -38,7 +38,7 @@ mkdir -p "$target"
 while IFS= read -r skill_file; do
 	skill_dir=$(dirname "$skill_file")
 	skill_name=$(basename "$skill_dir")
-	rsync -a --delete --include='*.md' --include='*/' --exclude='*' "$skill_dir/" "$target/$skill_name/"
+	rsync -a -L --delete --include='*.md' --include='*/' --exclude='*' "$skill_dir/" "$target/$skill_name/"
 	echo "Deployed to $target/$skill_name"
 done < "$skill_list"
 

@@ -74,6 +74,10 @@ skills
 
 If you override `ALIASES_FILE`, source that file instead.
 
+### Shared files
+
+Markdown used by more than one skill lives in `shared/`. Each skill that needs it gets a relative symlink in its folder (for example, `skills/plan/grill-me/TESTING-RULES.md -> ../../../shared/TESTING-RULES.md`). Deploys use `rsync -L`, so every target gets a real copy of the file.
+
 ### Examples
 
 Deploy `review/` skills only:

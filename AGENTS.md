@@ -2,6 +2,7 @@
 
 ## Repository layout
 - Skills live under `skills/<domain>/<skill>/SKILL.md`.
+- Markdown shared by several skills lives in `shared/` and is linked into each skill folder with a relative symlink; edit the file in `shared/`, never the link.
 - Current top-level domains are `maintain/`, `plan/`, and `review/`.
 
 ## Working rules for agents

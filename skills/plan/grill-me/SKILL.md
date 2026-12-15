@@ -79,4 +79,10 @@ When a term is resolved, update `CONTEXT.md` right there. Don't batch these up â
 
 `CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
+### Plan the tests
+
+Provide a list of tests to be created for the plan. Read and follow the rules in [TESTING-RULES.md](./TESTING-RULES.md).
+
+
+
 </supporting-info>

@@ -179,4 +179,11 @@ After all tasks:
 2. Commit per policy: `after_all_tasks` commits the completed work; `after_each_group` commits any final review fixes; `never` commits nothing.
 3. Restore any pre-existing changes that were set aside and report conflicts.
 
+### Testing Rules
+
+Read and follow the rules in [TESTING-RULES.md](./TESTING-RULES.md), and pass all testing rules to implementation subagents in their prompts. Also:
+
+- Keep mocks minimal: Only mock network, clock, or database boundaries. Do not mock internal modules just to isolate a function.
+- Run targeted tests only: Run only the relevant test file while iterating rather than expanding or running the full suite.
+
 </what-to-do>

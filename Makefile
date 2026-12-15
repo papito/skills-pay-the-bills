@@ -19,12 +19,13 @@ CODEX_NAMESPACE ?= skills-pay-the-bills
 CODEX_TARGET_DIR ?= $(CODEX_SKILLS_DIR)
 CODEX_MANIFEST ?= $(CODEX_TARGET_DIR)/.$(CODEX_NAMESPACE)-manifest
 
-#-a                 archive: preserve permissions, timestamps, symlinks, recurse
+#-a                 archive: preserve permissions, timestamps, recurse
+#-L                 copy symlinked files as real files (shared/ content linked into skills)
 #--delete           remove files in DEST that no longer exist in source
 #--include='*.md'   copy .md files
 #--include='*/'     descend into subdirectories
 #--exclude='*'      skip everything else
-RSYNC_MD_FILTER := -a --delete --include='*.md' --include='*/' --exclude='*'
+RSYNC_MD_FILTER := -a -L --delete --include='*.md' --include='*/' --exclude='*'
 
 
 .PHONY: update-aliases deploy-copilot deploy-claude deploy-codex deploy-all
