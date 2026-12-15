@@ -83,6 +83,6 @@ When a term is resolved, update `CONTEXT.md` right there. Don't batch these up â
 
 Provide a list of tests to be created for the plan. Read and follow the rules in [TESTING-RULES.md](./TESTING-RULES.md).
 
-
+The approved list of tests become part of the plan.
 
 </supporting-info>
