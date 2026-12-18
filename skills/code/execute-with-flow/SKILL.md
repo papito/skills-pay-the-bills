@@ -177,7 +177,7 @@ For each group, in plan order:
 
 After all tasks:
 1. If the holistic review is enabled, review all plan changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
-2. Commit per policy: `after_all_tasks` commits the completed work; `after_each_group` commits any final review fixes; `never` commits nothing.
+2. Commit per policy: `after_all_tasks` commits the completed work; `after_each_group` commits any final review fixes; `never` commits nothing. Review fix commits should be prepended with [REVIEW FIX].
 3. Restore any pre-existing changes that were set aside and report conflicts.
 
 ### Testing Rules
