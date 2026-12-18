@@ -19,6 +19,7 @@ The three modes set the level of user interaction:
 | Review findings | Fix all | User selects which to fix | User selects which to fix |
 | Applies review fixes | New subagent, given the findings and the reviewed diff | Same as Hotshot | Parent, directly (see "Review fixes") |
 | Task approval | None | Present the completed task and wait for approval | None; summarize how acceptance criteria were met and report check results |
+| Cleanup pass | New subagent applies it | New subagent applies it; present the result and wait for approval | Parent, through the edit loop |
 | Review-fix approval | None | Present the fixes and wait for approval before committing | None beyond selecting the findings |
 
 The parent coordinates user interaction, task sequencing, and commits. Implementation subagents use the same model (and effort, if possible) and cannot talk to the user: when questions or ambiguities arise, the subagent stops and returns them to the parent, which asks the user and resumes it with the answers. In Flow mode the user can switch to Cautious or Hotshot from the edit menu (see "Switching mode mid-run").
@@ -81,7 +82,7 @@ Applicability:
 
 ## Snapshots
 
-Snapshots record project file state independently of commits and must work without a repository or revision. Take one at the start, after implementing each task, and again whenever changes are modified afterwards (review fixes, user-requested changes); the latest replaces the earlier one at the same point. Use VCS snapshot facilities when available, otherwise temporary copies outside the project. Capture current contents, including pre-existing edits and relevant untracked files, with paths, binary contents, and metadata; exclude VCS metadata and unrelated generated files. Never disturb working files, staging state, or repository history.
+Snapshots record project file state independently of commits and must work without a repository or revision. Take one at the start, after implementing each task, and again whenever changes are modified afterwards (cleanup pass, review fixes, user-requested changes); the latest replaces the earlier one at the same point. Use VCS snapshot facilities when available, otherwise temporary copies outside the project. Capture current contents, including pre-existing edits and relevant untracked files, with paths, binary contents, and metadata; exclude VCS metadata and unrelated generated files. Never disturb working files, staging state, or repository history.
 
 - A task's changes: diff the previous task's latest snapshot (or the starting snapshot) against the task's snapshot.
 - A group's changes: diff the previous group's latest snapshot (or the starting snapshot) against the latest snapshot of the group's last task.
@@ -99,6 +100,14 @@ Plan commits contain only changes made while executing the plan; pre-existing ch
 4. After committing, record that snapshot as the baseline for the next commit; keep the starting snapshot for the holistic review.
 
 The commit message is one short sentence conveying the overall theme of the changes.
+
+## Cleanup pass
+
+After a group's tasks are complete and before its review, clean up the group's changes, read in the context of the surrounding code, with this instruction:
+
+> Review your complete body of work. Identify missed opportunities for simplicity and apply them. Reuse code that makes sense to be shared. Remove code that is now dead. Find leftovers from previous attempts and shortcuts you took, and resolve them.
+
+The pass runs whether or not reviews are enabled; skip it for groups whose tasks are all dedicated only to documentation. In Hotshot and Cautious, give the subagent the instruction, the group's diff, and the testing rules. If nothing needs changing, say so and continue.
 
 ## Code reviews
 
@@ -125,7 +134,7 @@ Flow mode follows the same review and commit preferences; the difference is that
 
 ### The checkpoint
 Tool output, collapsed diffs, and question-tool option labels, descriptions, or previews do not count as showing the user anything. Before every question about an edit, including the last edit of a task and edits late in a long session, write a visible message in your reply text that directly precedes the question, with:
-1. Heading: `Task N · Edit M — <short title>`.
+1. Heading: `Task N · Edit M — <short title>`, or `Group G cleanup · Edit M — <short title>` during a cleanup pass.
 2. Locations: each changed file as `path:line`.
 3. What and why: a few sentences on the changed behavior, its purpose, and any meaningful tradeoff; do not repeat unchanged context or code comments.
 4. The complete pending diff against the baseline in a fenced `diff` block, annotated if the user asked (see "Annotations"). For a bundled mechanical edit, a summary, a representative excerpt, and the command to see the full diff.
@@ -156,14 +165,14 @@ Annotations help the user understand the pending diff. They exist only in the ch
 - Skip trivial or duplicative notes: lines that are clear on their own, restatements of code in prose, imports and boilerplate, and anything already in the checkpoint's "What and why" or in comments inside the diff. Annotate a repeated or parallel pattern (such as a run of `print` calls) once at its first occurrence, if at all. If nothing merits a note, say so rather than padding.
 
 ### Switching mode mid-run
-Switching accepts the pending edit as in step 4. Then update `execution.mode` in `flow.yaml` (other preferences unchanged), finish the current task directly as the parent without further checkpoints, run its checks, and take the snapshot. From that task's approval step onward apply the new mode's rules, and from the next task on use subagents as the new mode requires. The loop does not resume unless the user explicitly asks to return to Flow.
+Switching accepts the pending edit as in step 4. Then update `execution.mode` in `flow.yaml` (other preferences unchanged), finish the current task or cleanup pass directly as the parent without further checkpoints, run its checks, and take the snapshot. From its approval step onward apply the new mode's rules, and from the next task on use subagents as the new mode requires. The loop does not resume unless the user explicitly asks to return to Flow.
 
 ### Review fixes
 Selecting findings authorizes the parent to fix them directly, without the loop. Afterwards write one visible summary covering each fixed finding: its number, `path:line` locations, what changed and why, and the diff in a fenced `diff` block.
 
 ## The steps
 
-A task is complete when its acceptance criteria and checks pass. A group is complete when its tasks are complete and selected review findings are resolved. If checks still fail after a reasonable attempt, stop and ask the user, in every mode.
+A task is complete when its acceptance criteria and checks pass. A group is complete when its tasks and cleanup pass are complete and selected review findings are resolved. If checks still fail after a reasonable attempt, stop and ask the user, in every mode.
 
 For each group, in plan order:
 1. For each of its tasks, in plan order:
@@ -171,9 +180,10 @@ For each group, in plan order:
     2. Run relevant checks (in Flow, after the last edit is approved).
     3. Take a snapshot.
     4. Apply the mode's task approval. If the user requests changes, apply them, rerun checks, retake the snapshot, and present again.
-2. If per-group reviews are enabled, review the group's changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
-3. If the commit policy is `after_each_group`, commit.
-4. Report on the timing: When the group execution started and how long it took. When the plan execution started and how long it's been.
+2. Run the cleanup pass, rerun affected checks, retake the snapshot, and apply the mode's cleanup approval.
+3. If per-group reviews are enabled, review the group's changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
+4. If the commit policy is `after_each_group`, commit.
+5. Report on the timing: When the group execution started and how long it took. When the plan execution started and how long it's been.
 
 After all tasks:
 1. If the holistic review is enabled, review all plan changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
