@@ -86,6 +86,8 @@ Markdown used by more than one skill lives in `shared/`. Each skill that needs i
 
 ### Examples
 
+A deploy makes the target match `SKILLS_SRC`. Deploying a subset removes this repo's skills from other domains that an earlier deploy put there. Skills from other sources are never touched.
+
 Deploy `review/` skills only:
 
 ```bash
