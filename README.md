@@ -41,6 +41,7 @@ Repository of agent skills, organized by domain:
 
 Defaults are defined in `Makefile` and can be overridden per command:
 - `SKILLS_SRC` (default: `skills`)
+- `INSTRUCTIONS_SRC` (default: `DEFAULT_INSTRUCTIONS.md`)
 - `ALIASES_FILE` (default: `$HOME/.bash_aliases`)
 - `COPILOT_SKILLS_DIR` (default: `$HOME/.copilot/skills`)
 - `COPILOT_NAMESPACE` (default: `skills-pay-the-bills`)
@@ -50,11 +51,13 @@ Defaults are defined in `Makefile` and can be overridden per command:
 - `CLAUDE_NAMESPACE` (default: `skills-pay-the-bills`; names the manifest files)
 - `CLAUDE_MANIFEST` (default: `$CLAUDE_SKILLS_DIR/.$CLAUDE_NAMESPACE-manifest`)
 - `CLAUDE_ALT_MANIFEST` (default: `$CLAUDE_ALT_SKILLS_DIR/.$CLAUDE_NAMESPACE-manifest`)
+- `CLAUDE_MD` (default: `$HOME/.claude/CLAUDE.md`)
 - `CODEX_HOME` (default: `$HOME/.codex`)
 - `CODEX_SKILLS_DIR` (default: `$CODEX_HOME/skills`)
 - `CODEX_NAMESPACE` (default: `skills-pay-the-bills`)
 - `CODEX_TARGET_DIR` (default: `$CODEX_SKILLS_DIR`)
 - `CODEX_MANIFEST` (default: `$CODEX_TARGET_DIR/.$CODEX_NAMESPACE-manifest`)
+- `CODEX_AGENTS_MD` (default: `$CODEX_HOME/AGENTS.md`)
 
 ### Commands
 
@@ -64,6 +67,8 @@ make deploy-claude
 make deploy-codex
 make deploy-all
 ```
+
+`deploy-claude` and `deploy-codex` (and so `deploy-all`) also replace `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, respectively, with a symlink to this repo's `DEFAULT_INSTRUCTIONS.md`, so edits apply without redeploying. Moving the repo breaks the link; redeploy to fix it.
 
 After deploying, open a new Bash shell or reload the alias file, then run:
 

@@ -4,6 +4,7 @@
 - Delete anything outside of the project tree being worked on
 
 # ALWAYS
+- Use plain language
 - Be thorough
 - Be brief
 - Ask clarifying questions when ambiguities arise
