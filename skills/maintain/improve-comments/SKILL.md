@@ -1,9 +1,9 @@
 ---
-name: comment-cleanup
+name: improve-comments
 description: Clean up code comments 
 ---
 
-# Comment Cleanup
+# Improve Comments
 
 A comment-only editing pass. Walk every comment in the target files, keep the few
 that carry context the code cannot, delete or rewrite the rest.

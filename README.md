@@ -16,6 +16,7 @@ Repository of agent skills, organized by domain:
 
 ### maintain
 
+- [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Clean up code comments.
 - [`update-agent-instructions`](skills/maintain/update-agent-instructions/SKILL.md) - Update root agent-instruction files (such as `AGENTS.md`/`CLAUDE.md`) with minimal, codebase-aligned changes.
 
 ### plan
