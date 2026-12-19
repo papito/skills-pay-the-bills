@@ -3,6 +3,7 @@
 Repository of agent skills, organized by domain:
 
 - `code/`
+- `integrations/`
 - `maintain/`
 - `plan/`
 - `review/`
@@ -14,6 +15,10 @@ Repository of agent skills, organized by domain:
 
 - [`execute-with-flow`](skills/code/execute-with-flow/SKILL.md) - Implement an existing plan in hotshot, cautious, or flow mode. [Setup](skills/code/execute-with-flow/SKILL.md#execution-preferences), [menus and fallbacks](skills/code/execute-with-flow/SKILL.md#user-questions), [Flow workflow](skills/code/execute-with-flow/SKILL.md#flow-mode).
 
+### integrations
+
+- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [GitHub pull requests](skills/integrations/altitude-trello-hustle/SKILL.md#publish-the-github-pull-request), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion).
+
 ### maintain
 
 - [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Clean up code comments.
@@ -22,6 +27,7 @@ Repository of agent skills, organized by domain:
 ### plan
 
 - [`grill-me`](skills/plan/grill-me/SKILL.md) - Challenge a plan against project domain language, update glossary documentation, and save a refined implementation plan in `plans/`.
+- [`grill-me-fast`](skills/plan/grill-me-fast/SKILL.md) - Use `grill-me` with self-selected answers and save an execution plan in `plans/` with the questions, choices, alternatives, and rationale.
 
 ### review
 

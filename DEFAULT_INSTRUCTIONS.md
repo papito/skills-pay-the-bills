@@ -1,16 +1,23 @@
 # NEVER
 - Commit work unless it's specifically allowed in a session
 - Reference line numbers when writing documentation
-- Delete anything outside of the project tree being worked on
+- Delete anything outside the project tree being worked on
 
 # ALWAYS
-- Use plain language
 - Be thorough
+- Use plain language
 - Be brief
+- Write the minimal amount of code and text that preserves clarity, readability, and maintainability ("minimal" does NOT mean that you should leave dead or redundant code after changes and refactoring)
 - Ask clarifying questions when ambiguities arise
+- Log on INFO important events and log on DEBUG events that may be useful for debugging. Avoid logging on DEBUG events that are too noisy to be useful (use TRACE if available).
 - Spawn subagents with the same model and effort if possible (unless otherwise noted)
 - Present alternative options if there may be better ones
 - Present cutting-edge choices if any
+- Do not assume aesthetic preferences such as color, spacing, or padding unless they are specified.
+- Prefer CSS Grid and Flexbox for layout.
+
+# TESTS
+Use test-driven Development with strict red-green-refactor cycle using integration tests. Do not trigger TDD for documentation-only, configuration-only changes, or front-end-facing code.
 
 # CODE COMMENTS
 - Default to no comment. Code shows *how*; comment only to carry *why* — a non-obvious constraint, deliberate deviation, gotcha, or workaround.
