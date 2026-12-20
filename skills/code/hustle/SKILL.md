@@ -19,24 +19,24 @@ The caller provides:
 - **Tasks** — each with:
   - **Name** — a short task name.
   - **Description** — the task body, which states its goal.
-  - **Source link** — optional link to where the task came from.
+  - **Source link** — optional link or path to where the task came from.
   - **Extra information** — optional checklists, comments, attachment links, or other context.
 
 If the repository input is incomplete, ask through the Inbox before processing tasks.
 
 ## Task checks
 
-Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, or `Playground`), don't start the task, and ask through the Inbox for the goal and scope.
+Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, `Execute`, or `Playground`), or an `Execute` task doesn't name its plan file, don't start the task, and ask through the Inbox for the goal and scope.
 
 ## Slug
 
-Derive each task's slug from its description: a short summary of its goal in lowercase letters, digits, and hyphens, at most 55 characters, unique within the batch. The slug names both the task's worktree folder and its branch.
+Derive each task's slug from its description and any plan it names: a short summary of its goal in lowercase letters, digits, and hyphens, at most 55 characters, unique within the batch. The slug names both the task's worktree folder and its branch.
 
 ## Process tasks
 
 1. For each task, create a worktree at `<worktree folder>/<slug>` from the local base branch, on branch `<slug>`. If that folder or branch already exists, preserve it and ask through the Inbox whether to reuse it or choose another slug. Before reusing a worktree, verify it belongs to the repository and is on that task's branch. Read the repository's instructions inside each worktree and apply the caller's repository instructions before working on the task.
 2. Handle tasks independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the task's name and slug.
-3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), or [Playground](#playground).
+3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), [Execute](#execute), or [Playground](#playground).
 4. Report each task's status through Plannotator along with its worktree path and any plan, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
 
 ## Other plans
@@ -49,7 +49,11 @@ Use `grill-me-fast` in the worktree to save a ready-to-execute plan under `plans
 
 ## Plan and execute
 
-Create the plan as above, then invoke `execute-with-flow` in the same worktree with that exact plan. The task's explicit goal authorizes the transition to execution. Apply the following resolved preferences in memory for this run. This overrides Flow's preference setup and persistence rules. Skip preference prompts and confirmation, and skip reading, creating, or updating `flow.yaml` throughout the run.
+Create the plan as in [Plan](#plan), then run that exact plan as in [Execute](#execute).
+
+## Execute
+
+Invoke `execute-with-flow` in the worktree with the plan the task names, or the one created for `Plan and execute`. Don't create a new plan. The task's explicit goal authorizes execution. Apply the following resolved preferences in memory for this run. This overrides Flow's preference setup and persistence rules. Skip preference prompts and confirmation, and skip reading, creating, or updating `flow.yaml` throughout the run.
 
 ```yaml
 execution:
@@ -61,7 +65,7 @@ execution:
     skill: self-review
 ```
 
-Keep the plan created in this run in place as baseline material for execution. Commit only changes made while executing the plan. If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
+Keep the plan in place as baseline material for execution. Commit only changes made while executing the plan. If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
 
 ### Publish the GitHub pull request
 
@@ -71,7 +75,7 @@ Use a short title that describes the task's goal. Include these sections in the 
 
 - **Goal** — A short description of what the change accomplishes.
 - **Source** — A link to the task's source, only when the caller gave one.
-- **Plan** — The full Markdown from the saved `plans/` file, copied verbatim so it renders in the PR body.
+- **Plan** — The full Markdown of the plan that was run, copied verbatim so it renders in the PR body.
 
 When using `gh`, pass the body with `--body-file`.
 
@@ -89,7 +93,7 @@ Create only a runnable playground for the purpose described in the task. For a U
 
 ## Integration check
 
-Run this only when the caller gave an integration suite. A `Plan and execute` task is ready once its PR is published and confirmed free of merge conflicts. Start the check once every `Plan and execute` task is ready or blocked and at least one is ready. Run it again if a blocked task becomes ready later.
+Run this only when the caller gave an integration suite. A `Plan and execute` or `Execute` task is ready once its PR is published and confirmed free of merge conflicts. Start the check once every such task is ready or blocked and at least one is ready. Run it again if a blocked task becomes ready later.
 
 1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each ready task branch in task order with `--no-ff`.
 2. Run the integration suite in that worktree.
@@ -111,7 +115,7 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 
 With an integration suite, also return one batch-level integration result: pass or fail, the merged branches, the worktree path, and any failing tests or conflicts.
 
-A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute` and, with an integration suite, the integration check has passed, or the runnable playground has been verified and delivered for `Playground`.
+A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute` or `Execute` and, with an integration suite, the integration check has passed, or the runnable playground has been verified and delivered for `Playground`.
 
 ## Plannotator Inbox
 

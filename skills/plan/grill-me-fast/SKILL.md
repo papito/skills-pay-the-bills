@@ -7,6 +7,6 @@ Read and follow [grill-me](../grill-me/SKILL.md) with the overrides below. Resol
 
 Present each question that `grill-me` would ask together with your recommended answer. Adopt that answer immediately and use it to resolve dependent questions, including decisions about the test list. Proceed without waiting for user input. State assumptions where the available evidence leaves a choice uncertain.
 
-Save the execution plan in `plans/` using the base skill's structure. Include any proposed glossary updates in the plan. Append a **Grilling session** section that records every question in order, the chosen answer and the reason for it, and the rejected alternatives with why each was ruled out.
+Save the execution plan in `plans/` using the base skill's structure. Include any proposed glossary updates in the plan. Append a **Grilling session** section that records every question in order and the chosen answer.
 
 End the workflow once the plan is saved. Execution requires a separate user request.
