@@ -7,7 +7,7 @@ description: Work through a batch of tasks in separate git worktrees by planning
 
 ## Permissions
 
-This skill authorizes committing to and pushing task branches, even when default or global instructions say not to commit or push. Never commit to or push the base branch.
+This skill authorizes committing to and pushing task branches, even when default or global instructions say not to commit or push. Never commit to or push the base branch, and never push the [integration](#integration-check) branch.
 
 ## Inputs
 
@@ -15,6 +15,7 @@ The caller provides:
 
 - **Repository** — the local repository path, its base branch, and the folder for worktrees.
 - **Repository instructions** — optional steps for setting up each worktree, running an instance, and following repository conventions.
+- **Integration suite** — optional command for the full test suite, which only the coordinator runs, in the [integration check](#integration-check).
 - **Tasks** — each with:
   - **Name** — a short task name.
   - **Description** — the task body, which states its goal.
@@ -86,6 +87,18 @@ Report the PR URL through Plannotator and send any publishing blockers to the In
 
 Create only a runnable playground for the purpose described in the task. For a UI playground, follow the playground conventions in the repository or the caller's repository instructions. If the purpose is vague, clarify it through the Inbox before building. Verify that the playground opens or runs, then give the user its path and how to try it.
 
+## Integration check
+
+Run this only when the caller gave an integration suite. A `Plan and execute` task is ready once its PR is published and confirmed free of merge conflicts. Start the check once every `Plan and execute` task is ready or blocked and at least one is ready. Run it again if a blocked task becomes ready later.
+
+1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each ready task branch in task order with `--no-ff`.
+2. Run the integration suite in that worktree.
+3. If tests fail, rerun them on the base branch alone. Report the ones that fail there too, but don't let them block. For the rest, rerun the failing tests on each task branch alone to find the branch responsible.
+4. Fix the failure on that task branch only, without pulling in another task's commits, so each PR stays independent. Run the task's own checks, commit, push to update its PR, then rebuild the integration worktree and rerun the suite.
+5. Ask through the Inbox when the cause or fix is unclear, when two task branches conflict with each other, or when a second fix attempt still fails.
+
+After a pass, remove the integration worktree and branch. After a failure, keep them for the user.
+
 ## Results
 
 Return each task's result to the caller as soon as it is completed or blocked, and again if a blocked task later completes:
@@ -96,7 +109,9 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 - Paths of any [other plans](#other-plans).
 - Open questions or blockers.
 
-A task is completed when the plan has been delivered for `Plan`, the PR has been opened or updated, confirmed free of merge conflicts, and reported for `Plan and execute`, or the runnable playground has been verified and delivered for `Playground`.
+With an integration suite, also return one batch-level integration result: pass or fail, the merged branches, the worktree path, and any failing tests or conflicts.
+
+A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute` and, with an integration suite, the integration check has passed, or the runnable playground has been verified and delivered for `Playground`.
 
 ## Plannotator Inbox
 
