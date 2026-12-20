@@ -15,9 +15,9 @@ Select up to three cards with a mix of goals. Go through the list in order and t
 
 Invoke `hustle` with the inputs in [ALTITUDE-HUSTLE.md](./ALTITUDE-HUSTLE.md) and one task per selected card: the title as name, the description, the card URL as source link, and the checklists, comments, and attachment links as extra information.
 
-## Trello completion
+## Trello updates
 
-When `hustle` returns a task as completed, match it to its card by source link and use the saved `Done` list ID to move that card. Leave blocked or incomplete cards in their current list. Report failed moves through the Inbox.
+Match each task `hustle` returns to its card by source link. When the result has a PR URL, comment the link on that card unless a comment there already has it. When the task is completed, use the saved `Done` list ID to move the card. Leave blocked or incomplete cards in their current list. Report failed comments or moves through the Inbox.
 
 ## Discovered work
 
