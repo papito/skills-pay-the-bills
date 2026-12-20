@@ -5,6 +5,10 @@ description: Work through a batch of tasks in separate git worktrees by planning
 
 # Hustle
 
+## Permissions
+
+This skill authorizes committing to and pushing task branches, even when default or global instructions say not to commit or push. Never commit to or push the base branch.
+
 ## Inputs
 
 The caller provides:
@@ -33,6 +37,10 @@ Derive each task's slug from its description: a short summary of its goal in low
 2. Handle tasks independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the task's name and slug.
 3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), or [Playground](#playground).
 4. Report each task's status through Plannotator along with its worktree path and any plan, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
+
+## Other plans
+
+Save any plan created along the way other than the task's own plan, such as follow-up or out-of-scope work, under `<repository path>/plans/todo/` in the main checkout, not in the worktree. Don't commit it, and report its path with the task's results.
 
 ## Plan
 
@@ -85,6 +93,7 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 - Name, source link, slug, and status: `completed`, `blocked`, or `incomplete`.
 - Goal, worktree path, and branch.
 - Deliverable: plan path, PR URL, or playground path.
+- Paths of any [other plans](#other-plans).
 - Open questions or blockers.
 
 A task is completed when the plan has been delivered for `Plan`, the PR has been opened or updated, confirmed free of merge conflicts, and reported for `Plan and execute`, or the runnable playground has been verified and delivered for `Playground`.
