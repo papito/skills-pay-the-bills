@@ -1,14 +1,33 @@
 ---
 name: altitude-trello-hustle
-description: Process the first two Claude-labeled Altitude Trello cards outside Done in separate Git worktrees. Create plans, execute plans and publish PRs, or build playgrounds, then move completed cards to Done.
+description: Process Claude-labeled cards from Doing on the Altitude Trello board.
 ---
 
 # Altitude Trello Hustle
 
-1. Use the installed Trello integration to read the [Altitude board](https://trello.com/b/mWAZN7qo/altitude). Find the open `Done` list and retain its ID. If there is no unique match, ask through the Inbox before processing cards. Traverse the other open lists in board order and open cards in list order. Select the first two cards with the exact `Claude` label, or all matches if there are fewer. Read each selected card's full description and retain its title, URL, and full Trello card ID.
-2. For each selected card, create a worktree at `~/projects/worktrees/altitude/<card-id>` from the local `trunk` of `~/projects/altitude`, on branch `trello/<card-id>`. Reuse an existing worktree only after verifying it belongs to the Altitude repository and is on that card's branch. Preserve existing work, and report conflicting paths or branches through the Inbox. Read Altitude's repository instructions inside each worktree before working on the card.
-3. Use the card description to determine its explicit goal and scope. Accept `Plan`, `Plan and execute`, or `Playground`. If the goal is missing, contradictory, or unclear, ask through the Inbox before acting on it. Handle cards independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the card URL.
-4. Report each card's status through Plannotator along with its worktree path and any plan, playground, or implementation results. Leave worktrees available for the user and [move completed cards to `Done`](#trello-completion).
+## Card selection
+
+Use the installed Trello integration to read the [Altitude board](https://trello.com/b/mWAZN7qo/altitude). Find the open `Doing` and `Done` lists and retain their IDs. If either list has no unique match, ask through the Inbox before processing cards. From `Doing` only, select the first three open cards in list order with the exact `Claude` label, or all matches if there are fewer. Read each selected card's full description and retain its title, URL, and full Trello card ID.
+
+## Process cards
+
+1. For each selected card, create a worktree at `~/projects/worktrees/altitude/<card-id>` from the local `trunk` of `~/projects/altitude`, on branch `trello/<card-id>`. Reuse an existing worktree only after verifying it belongs to the Altitude repository and is on that card's branch. Preserve existing work, and report conflicting paths or branches through the Inbox. Read Altitude's repository instructions inside each worktree and [configure its dev instance](#worktree-dev-setup) before working on the card.
+2. Use the card description to determine its explicit goal and scope. Accept `Plan`, `Plan and execute`, or `Playground`. If the goal is missing, contradictory, or unclear, ask through the Inbox before acting on it. Handle cards independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the card URL.
+3. Report each card's status through Plannotator along with its worktree path and any plan, playground, or implementation results. Leave worktrees available for the user and [move completed cards to `Done`](#trello-completion).
+
+## Worktree dev setup
+
+In each worktree root, copy `application-dev.conf.example` to the gitignored `application-dev.conf` if it is missing. In an existing config, preserve unrelated settings. Set these keys, replacing each existing value and substituting the chosen port number.
+
+```properties
+dev.user=claude
+dev.password=password
+server.port=<port>
+```
+
+The coordinator assigns each worktree a distinct, randomly chosen unused localhost TCP port. Reuse a worktree's assigned port if it is still free or serving that worktree. If the port is taken when starting the instance, choose another.
+
+When a card needs a running instance, start it from the worktree with `ALTITUDE_HOST=localhost make run` and use a separate data directory and database. The example selects PostgreSQL, so configure a separate database URL or use SQLite for worktree-local data. Set or clear inherited `ALTITUDE_PORT`, `ALTITUDE_DATA_DIR`, and `ALTITUDE_DB_*` overrides so the process uses that worktree's settings. On first run, complete Setup with the configured dev credentials. Altitude then signs in automatically in dev mode.
 
 ## Plan
 
@@ -40,7 +59,15 @@ Use a short title that describes the card's goal. Include these sections in the 
 - **Trello card** — A link to the source card.
 - **Plan** — The full Markdown from the saved `plans/` file, copied verbatim so it renders in the PR body.
 
-When using `gh`, pass the body with `--body-file`. Report the PR URL through Plannotator and send any publishing blockers to the Inbox.
+When using `gh`, pass the body with `--body-file`.
+
+#### Check for merge conflicts
+
+After opening or updating the PR, check GitHub for merge conflicts. If GitHub is still calculating, retry the check and report a blocker if the result remains unknown. If there are conflicts, fetch the current PR base and attempt a merge into the card branch while preserving existing work. Resolve conflicts when the intended combined behavior is clear. Run affected checks before committing and pushing the resolution, then confirm on GitHub that the conflicts are gone.
+
+If the resolution is unclear or risky, abort any in-progress merge from this attempt and leave the PR open. Add a warning at the top of its description, before **Goal**, naming the affected files and explaining why the conflict needs human review. Remove the warning once GitHub confirms the PR has no merge conflicts.
+
+Report the PR URL through Plannotator and send any publishing blockers to the Inbox.
 
 ## Playground
 
@@ -48,7 +75,7 @@ Create only a runnable playground for the purpose described on the card. For a U
 
 ## Trello completion
 
-Use the saved `Done` list ID to move each completed card. Completion means the plan has been delivered for `Plan`, the PR has been opened or updated and reported for `Plan and execute`, or the runnable playground has been verified and delivered for `Playground`. Leave blocked or incomplete cards in their current list. Report failed moves through the Inbox.
+Use the saved `Done` list ID to move each completed card. Completion means the plan has been delivered for `Plan`, the PR has been opened or updated, confirmed free of merge conflicts, and reported for `Plan and execute`, or the runnable playground has been verified and delivered for `Playground`. Leave blocked or incomplete cards in their current list. Report failed moves through the Inbox.
 
 ## Plannotator Inbox
 

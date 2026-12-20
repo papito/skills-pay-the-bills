@@ -17,7 +17,7 @@ Repository of agent skills, organized by domain:
 
 ### integrations
 
-- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [GitHub pull requests](skills/integrations/altitude-trello-hustle/SKILL.md#publish-the-github-pull-request), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion).
+- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [Card selection](skills/integrations/altitude-trello-hustle/SKILL.md#card-selection), [Worktree dev setup](skills/integrations/altitude-trello-hustle/SKILL.md#worktree-dev-setup), [GitHub pull requests](skills/integrations/altitude-trello-hustle/SKILL.md#publish-the-github-pull-request), [Merge conflicts](skills/integrations/altitude-trello-hustle/SKILL.md#check-for-merge-conflicts), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion).
 
 ### maintain
 
@@ -31,6 +31,7 @@ Repository of agent skills, organized by domain:
 
 ### review
 
+- [`explain-changes`](skills/review/explain-changes/SKILL.md) - Briefly explain how the features on the current branch are implemented, light on technical detail.
 - [`self-review`](skills/review/self-review/SKILL.md) - Review branch changes for quality, correctness, performance, security, and code smells; save numbered findings in `PR-SELF-REVIEW.md` and ask which issues to fix.
 - [`quiz-me-on-your-code`](skills/review/quiz-me-on-your-code/SKILL.md) - Quiz the user on recently written/modified code to verify understanding.
 
