@@ -1,6 +1,6 @@
 ---
 name: hustle
-description: Work through a batch of tasks in separate git worktrees by planning, executing plans, or building playgrounds.
+description: Work through a batch of tasks in separate git worktrees by planning, executing plans, investigating questions, or building playgrounds.
 ---
 
 # Hustle
@@ -26,7 +26,7 @@ If the repository input is incomplete, ask through the Inbox before processing t
 
 ## Task checks
 
-Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, `Execute`, or `Playground`), or an `Execute` task doesn't name its plan file, don't start the task, and ask through the Inbox for the goal and scope.
+Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, `Execute`, `Investigate`, or `Playground`), an `Execute` task doesn't name its plan file, or an `Investigate` task doesn't state its question, don't start the task, and ask through the Inbox for the goal and scope.
 
 ## Slug
 
@@ -36,8 +36,8 @@ Derive each task's slug from its description and any plan it names: a short summ
 
 1. For each task, create a worktree at `<worktree folder>/<slug>` from the local base branch, on branch `<slug>`. If that folder or branch already exists, preserve it and ask through the Inbox whether to reuse it or choose another slug. Before reusing a worktree, verify it belongs to the repository and is on that task's branch. Read the repository's instructions inside each worktree and apply the caller's repository instructions before working on the task.
 2. Handle tasks independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the task's name and slug.
-3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), [Execute](#execute), or [Playground](#playground).
-4. Report each task's status through Plannotator along with its worktree path and any plan, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
+3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), [Execute](#execute), [Investigate](#investigate), or [Playground](#playground).
+4. Report each task's status through Plannotator along with its worktree path and any plan, report, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
 
 ## Other plans
 
@@ -65,11 +65,28 @@ execution:
     skill: self-review
 ```
 
-Keep the plan in place as baseline material for execution. Commit only changes made while executing the plan. If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
+Keep the plan in place as baseline material for execution. Commit only changes made while executing the plan, then [publish the PR](#publish-the-github-pull-request). If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
 
-### Publish the GitHub pull request
+## Investigate
 
-After execution, checks, reviews, and commits are complete, check the task branch's commits and diff against the base branch on GitHub for unrelated changes. Push the task branch to the repository's GitHub remote and open a pull request targeting the base branch. If an open PR already exists for the same head and base, update it.
+Answer the question the task asks. Investigate thoroughly: read the code, history, and documentation, and run commands, tests, or an instance when they help. Alter code or tests if it helps the investigation, but revert it afterward. The only file this goal writes is `REPORT.md` in the worktree root. If the question is vague, clarify it through the Inbox before investigating.
+
+Write `REPORT.md` with these sections:
+
+- **Question** — As the task states it.
+- **Answer** — Short and direct.
+- **Findings** — The evidence behind the answer: files, symbols, commits, commands run, and their output.
+- **Confidence** — How sure the answer is, and what would settle any open points.
+
+Leave `REPORT.md` uncommitted in the worktree. Don't commit, push, or open a PR for this goal.
+
+## Playground
+
+Create only a runnable playground for the purpose described in the task. For a UI playground, follow the playground conventions in the repository or the caller's repository instructions. If the purpose is vague, clarify it through the Inbox before building. Verify that the playground opens or runs, then give the user its path and how to try it.
+
+## Publish the GitHub pull request
+
+Once the task's work is committed and any checks and reviews are complete, check the task branch's commits and diff against the base branch on GitHub for unrelated changes. Push the task branch to the repository's GitHub remote and open a pull request targeting the base branch. If an open PR already exists for the same head and base, update it.
 
 Use a short title that describes the task's goal. Include these sections in the PR body in order.
 
@@ -79,23 +96,19 @@ Use a short title that describes the task's goal. Include these sections in the 
 
 When using `gh`, pass the body with `--body-file`.
 
-#### Check for merge conflicts
+### Check for merge conflicts
 
 After opening or updating the PR, check GitHub for merge conflicts. If GitHub is still calculating, retry the check and report a blocker if the result remains unknown. If there are conflicts, fetch the current PR base and attempt a merge into the task branch while preserving existing work. Resolve conflicts when the intended combined behavior is clear. Run affected checks before committing and pushing the resolution, then confirm on GitHub that the conflicts are gone.
 
 If the resolution is unclear or risky, abort any in-progress merge from this attempt and leave the PR open. Add a warning at the top of its description, before **Goal**, naming the affected files and explaining why the conflict needs human review. Remove the warning once GitHub confirms the PR has no merge conflicts.
 
-Report the PR URL through Plannotator and send any publishing blockers to the Inbox.
-
-## Playground
-
-Create only a runnable playground for the purpose described in the task. For a UI playground, follow the playground conventions in the repository or the caller's repository instructions. If the purpose is vague, clarify it through the Inbox before building. Verify that the playground opens or runs, then give the user its path and how to try it.
+Report the PR URL through Plannotator and send any publishing blockers to the Inbox. A PR is ready once it is published and confirmed free of merge conflicts.
 
 ## Integration check
 
-Run this only when the caller gave an integration suite. A `Plan and execute` or `Execute` task is ready once its PR is published and confirmed free of merge conflicts. Start the check once every such task is ready or blocked and at least one is ready. Run it again if a blocked task becomes ready later.
+Run this only when the caller gave an integration suite. Start the check once every `Plan and execute` or `Execute` task has a [ready PR](#publish-the-github-pull-request) or is blocked, and at least one PR is ready. Run it again if a blocked task's PR becomes ready later.
 
-1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each ready task branch in task order with `--no-ff`.
+1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each `Plan and execute` or `Execute` branch with a ready PR, in task order, with `--no-ff`.
 2. Run the integration suite in that worktree.
 3. If tests fail, rerun them on the base branch alone. Report the ones that fail there too, but don't let them block. For the rest, rerun the failing tests on each task branch alone to find the branch responsible.
 4. Fix the failure on that task branch only, without pulling in another task's commits, so each PR stays independent. Run the task's own checks, commit, push to update its PR, then rebuild the integration worktree and rerun the suite.
@@ -109,13 +122,13 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 
 - Name, source link, slug, and status: `completed`, `blocked`, or `incomplete`.
 - Goal, worktree path, and branch.
-- Deliverable: plan path, PR URL, or playground path.
+- Deliverable: plan path, report path, PR URL, or playground path.
 - Paths of any [other plans](#other-plans).
 - Open questions or blockers.
 
 With an integration suite, also return one batch-level integration result: pass or fail, the merged branches, the worktree path, and any failing tests or conflicts.
 
-A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute` or `Execute` and, with an integration suite, the integration check has passed, or the runnable playground has been verified and delivered for `Playground`.
+A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute` or `Execute` and, with an integration suite, the integration check has passed, `REPORT.md` has been written and reported for `Investigate`, or the runnable playground has been verified and delivered for `Playground`.
 
 ## Plannotator Inbox
 
