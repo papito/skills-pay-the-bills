@@ -18,7 +18,7 @@ Repository of agent skills, organized by domain:
 
 ### integrations
 
-- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [Card selection](skills/integrations/altitude-trello-hustle/SKILL.md#card-selection), [Run hustle](skills/integrations/altitude-trello-hustle/SKILL.md#run-hustle), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion), [Altitude setup](shared/ALTITUDE-HUSTLE.md).
+- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [Card selection](skills/integrations/altitude-trello-hustle/SKILL.md#card-selection), [Run hustle](skills/integrations/altitude-trello-hustle/SKILL.md#run-hustle), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion), [Discovered work](skills/integrations/altitude-trello-hustle/SKILL.md#discovered-work), [Altitude setup](shared/ALTITUDE-HUSTLE.md).
 - [`altitude-todo-hustle`](skills/integrations/altitude-todo-hustle/SKILL.md) - Execute named Altitude `plans/todo` plans in separate worktrees and move each to `plans/done` in its PR once the integration check passes. [Plan selection](skills/integrations/altitude-todo-hustle/SKILL.md#plan-selection), [Run hustle](skills/integrations/altitude-todo-hustle/SKILL.md#run-hustle), [Plan completion](skills/integrations/altitude-todo-hustle/SKILL.md#plan-completion), [Altitude setup](shared/ALTITUDE-HUSTLE.md).
 
 ### maintain

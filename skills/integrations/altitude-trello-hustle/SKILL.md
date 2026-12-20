@@ -19,6 +19,12 @@ Invoke `hustle` with the inputs in [ALTITUDE-HUSTLE.md](./ALTITUDE-HUSTLE.md) an
 
 When `hustle` returns a task as completed, match it to its card by source link and use the saved `Done` list ID to move that card. Leave blocked or incomplete cards in their current list. Report failed moves through the Inbox.
 
+## Discovered work
+
+When `hustle` reports work found along the way, such as bugs, improvements, or saved follow-up plans, sort each item as a bug or an improvement. Through the Inbox, offer to file them as cards, listing each one's proposed title, kind, and the card it came from. Skip any item that matches an open card already in the `Bugs` or `Improvements` list.
+
+For each item approved, create a card in the open `Bugs` or `Improvements` list with the exact `automated` label. Put what was found, the source card's URL, and any follow-up plan path in the description. If a list or the label has no unique match, or a card fails to be created, report it through the Inbox.
+
 ## Plannotator Inbox
 
 Read and follow [PLANNOTATOR-INBOX.md](./PLANNOTATOR-INBOX.md). Include the card title and URL in each Inbox thread.
