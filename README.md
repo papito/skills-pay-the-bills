@@ -14,10 +14,11 @@ Repository of agent skills, organized by domain:
 ### code
 
 - [`execute-with-flow`](skills/code/execute-with-flow/SKILL.md) - Implement an existing plan in hotshot, cautious, or flow mode. [Setup](skills/code/execute-with-flow/SKILL.md#execution-preferences), [menus and fallbacks](skills/code/execute-with-flow/SKILL.md#user-questions), [Flow workflow](skills/code/execute-with-flow/SKILL.md#flow-mode).
+- [`hustle`](skills/code/hustle/SKILL.md) - Work through a batch of tasks in separate git worktrees by planning, executing plans, or building playgrounds, without knowing where the tasks came from. [Inputs](skills/code/hustle/SKILL.md#inputs), [Task checks](skills/code/hustle/SKILL.md#task-checks), [Slug](skills/code/hustle/SKILL.md#slug), [GitHub pull requests](skills/code/hustle/SKILL.md#publish-the-github-pull-request), [Merge conflicts](skills/code/hustle/SKILL.md#check-for-merge-conflicts), [Results](skills/code/hustle/SKILL.md#results).
 
 ### integrations
 
-- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [Card selection](skills/integrations/altitude-trello-hustle/SKILL.md#card-selection), [Worktree dev setup](skills/integrations/altitude-trello-hustle/SKILL.md#worktree-dev-setup), [GitHub pull requests](skills/integrations/altitude-trello-hustle/SKILL.md#publish-the-github-pull-request), [Merge conflicts](skills/integrations/altitude-trello-hustle/SKILL.md#check-for-merge-conflicts), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion).
+- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Process the first three Claude-labeled Altitude Trello cards in separate worktrees by planning, executing plans, or building playgrounds. [Card selection](skills/integrations/altitude-trello-hustle/SKILL.md#card-selection), [Run hustle](skills/integrations/altitude-trello-hustle/SKILL.md#run-hustle), [Worktree dev setup](skills/integrations/altitude-trello-hustle/SKILL.md#worktree-dev-setup), [Trello completion](skills/integrations/altitude-trello-hustle/SKILL.md#trello-completion).
 
 ### maintain
 

@@ -1,0 +1,94 @@
+---
+name: hustle
+description: Work through a batch of tasks in separate git worktrees by planning, executing plans, or building playgrounds.
+---
+
+# Hustle
+
+## Inputs
+
+The caller provides:
+
+- **Repository** — the local repository path, its base branch, and the folder for worktrees.
+- **Repository instructions** — optional steps for setting up each worktree, running an instance, and following repository conventions.
+- **Tasks** — each with:
+  - **Name** — a short task name.
+  - **Description** — the task body, which states its goal.
+  - **Source link** — optional link to where the task came from.
+  - **Extra information** — optional checklists, comments, attachment links, or other context.
+
+If the repository input is incomplete, ask through the Inbox before processing tasks.
+
+## Task checks
+
+Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, or `Playground`), don't start the task, and ask through the Inbox for the goal and scope.
+
+## Slug
+
+Derive each task's slug from its description: a short summary of its goal in lowercase letters, digits, and hyphens, at most 55 characters, unique within the batch. The slug names both the task's worktree folder and its branch.
+
+## Process tasks
+
+1. For each task, create a worktree at `<worktree folder>/<slug>` from the local base branch, on branch `<slug>`. If that folder or branch already exists, preserve it and ask through the Inbox whether to reuse it or choose another slug. Before reusing a worktree, verify it belongs to the repository and is on that task's branch. Read the repository's instructions inside each worktree and apply the caller's repository instructions before working on the task.
+2. Handle tasks independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the task's name and slug.
+3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), or [Playground](#playground).
+4. Report each task's status through Plannotator along with its worktree path and any plan, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
+
+## Plan
+
+Use `grill-me-fast` in the worktree to save a ready-to-execute plan under `plans/`. Start it with the task's objective and organize implementation tasks into named groups. Record the recommended answers, assumptions, and proposed glossary updates in the plan. Send architectural decisions to the Inbox. The plan is the deliverable.
+
+## Plan and execute
+
+Create the plan as above, then invoke `execute-with-flow` in the same worktree with that exact plan. The task's explicit goal authorizes the transition to execution. Apply the following resolved preferences in memory for this run. This overrides Flow's preference setup and persistence rules. Skip preference prompts and confirmation, and skip reading, creating, or updating `flow.yaml` throughout the run.
+
+```yaml
+execution:
+  mode: hotshot
+  commit: after_each_group
+  reviews:
+    after_each_group: false
+    entire_plan: true
+    skill: self-review
+```
+
+Keep the plan created in this run in place as baseline material for execution. Commit only changes made while executing the plan. If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
+
+### Publish the GitHub pull request
+
+After execution, checks, reviews, and commits are complete, check the task branch's commits and diff against the base branch on GitHub for unrelated changes. Push the task branch to the repository's GitHub remote and open a pull request targeting the base branch. If an open PR already exists for the same head and base, update it.
+
+Use a short title that describes the task's goal. Include these sections in the PR body in order.
+
+- **Goal** — A short description of what the change accomplishes.
+- **Source** — A link to the task's source, only when the caller gave one.
+- **Plan** — The full Markdown from the saved `plans/` file, copied verbatim so it renders in the PR body.
+
+When using `gh`, pass the body with `--body-file`.
+
+#### Check for merge conflicts
+
+After opening or updating the PR, check GitHub for merge conflicts. If GitHub is still calculating, retry the check and report a blocker if the result remains unknown. If there are conflicts, fetch the current PR base and attempt a merge into the task branch while preserving existing work. Resolve conflicts when the intended combined behavior is clear. Run affected checks before committing and pushing the resolution, then confirm on GitHub that the conflicts are gone.
+
+If the resolution is unclear or risky, abort any in-progress merge from this attempt and leave the PR open. Add a warning at the top of its description, before **Goal**, naming the affected files and explaining why the conflict needs human review. Remove the warning once GitHub confirms the PR has no merge conflicts.
+
+Report the PR URL through Plannotator and send any publishing blockers to the Inbox.
+
+## Playground
+
+Create only a runnable playground for the purpose described in the task. For a UI playground, follow the playground conventions in the repository or the caller's repository instructions. If the purpose is vague, clarify it through the Inbox before building. Verify that the playground opens or runs, then give the user its path and how to try it.
+
+## Results
+
+Return each task's result to the caller as soon as it is completed or blocked, and again if a blocked task later completes:
+
+- Name, source link, slug, and status: `completed`, `blocked`, or `incomplete`.
+- Goal, worktree path, and branch.
+- Deliverable: plan path, PR URL, or playground path.
+- Open questions or blockers.
+
+A task is completed when the plan has been delivered for `Plan`, the PR has been opened or updated, confirmed free of merge conflicts, and reported for `Plan and execute`, or the runnable playground has been verified and delivered for `Playground`.
+
+## Plannotator Inbox
+
+Read and follow [PLANNOTATOR-INBOX.md](./PLANNOTATOR-INBOX.md). Apply these rules to `grill-me-fast`, `execute-with-flow`, and its reviews. Include the task name, slug, and any source link in each Inbox thread so a reply can resume the correct worktree. Keep any affected decision pending if the Inbox connection fails.
