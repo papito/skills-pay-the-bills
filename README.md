@@ -15,6 +15,9 @@ Repository of agent skills, organized by domain:
 
 - [`execute-with-flow`](skills/code/execute-with-flow/SKILL.md) - Implement an existing plan in hotshot, cautious, or flow mode. [Setup](skills/code/execute-with-flow/SKILL.md#execution-preferences), [menus and fallbacks](skills/code/execute-with-flow/SKILL.md#user-questions), [Flow workflow](skills/code/execute-with-flow/SKILL.md#flow-mode).
 - [`hustle`](skills/code/hustle/SKILL.md) - Work through a batch of tasks in separate git worktrees by planning, executing plans, or building playgrounds, without knowing where the tasks came from. 
+- [`ponytail`](skills/code/ponytail/SKILL.md) - Make the smallest change that fully solves the task, in `lite`, `full`, or `ultra` mode. From [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail).
+- [`resolve-pr-conflicts`](skills/code/resolve-pr-conflicts/SKILL.md) - Resolve a pull request's merge conflicts with its base branch, leave the merge uncommitted, and report what was resolved, how and why.
+
 ### integrations
 
 - [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Trello/Hustle workflow
