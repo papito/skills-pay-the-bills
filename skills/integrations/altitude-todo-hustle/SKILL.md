@@ -17,7 +17,7 @@ Invoke `hustle` with the inputs in [ALTITUDE-HUSTLE.md](./ALTITUDE-HUSTLE.md) an
 
 This skill authorizes committing and pushing the move below on the task branch, even when default or global instructions say not to commit or push.
 
-When `hustle` returns a task as completed, match it to its plan by source link, then run `git mv plans/todo/<file> plans/done/<file>` on its branch in its worktree, then commit and push to update its PR. Leave blocked or incomplete plans in `plans/todo/`. Report failed moves through the Inbox.
+Match each task `hustle` returns to its plan by source link. Through Plannotator, report each plan's PR URL, or state that no PR was created. When the task is completed, run `git mv plans/todo/<file> plans/done/<file>` on its branch in its worktree, then commit and push to update its PR. Leave blocked or incomplete plans in `plans/todo/`. Report failed moves through the Inbox.
 
 ## Plannotator Inbox
 

@@ -17,7 +17,7 @@ Invoke `hustle` with the inputs in [ALTITUDE-HUSTLE.md](./ALTITUDE-HUSTLE.md) an
 
 ## Trello updates
 
-Match each task `hustle` returns to its card by source link. When the result has a PR URL, comment the link on that card unless a comment there already has it. When the task is completed, use the saved `Done` list ID to move the card. Leave blocked or incomplete cards in their current list. Report failed comments or moves through the Inbox.
+Match each task `hustle` returns to its card by source link. Through Plannotator, report each card's PR URL, or state that no PR was created. When the task is completed, use the saved `Done` list ID to move the card. Leave blocked or incomplete cards in their current list. Report failed moves through the Inbox.
 
 ## Discovered work
 

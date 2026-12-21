@@ -122,7 +122,8 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 
 - Name, source link, slug, and status: `completed`, `blocked`, or `incomplete`.
 - Goal, worktree path, and branch.
-- Deliverable: plan path, report path, PR URL, or playground path.
+- Deliverable: plan path, report path, or playground path.
+- PR URL, whatever the status, or that no PR was created.
 - Paths of any [other plans](#other-plans).
 - Open questions or blockers.
 
