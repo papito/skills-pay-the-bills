@@ -54,6 +54,7 @@ Repository of agent skills, organized by domain:
 Defaults are defined in `Makefile` and can be overridden per command:
 - `SKILLS_SRC` (default: `skills`)
 - `INSTRUCTIONS_SRC` (default: `DEFAULT_INSTRUCTIONS.md`)
+- `PLANNOTATOR_INBOX_SRC` (default: `PLANNOTATOR-INBOX.md`)
 - `ALIASES_FILE` (default: `$HOME/.bash_aliases`)
 - `COPILOT_SKILLS_DIR` (default: `$HOME/.copilot/skills`)
 - `COPILOT_NAMESPACE` (default: `skills-pay-the-bills`)
@@ -64,6 +65,7 @@ Defaults are defined in `Makefile` and can be overridden per command:
 - `CLAUDE_MANIFEST` (default: `$CLAUDE_SKILLS_DIR/.$CLAUDE_NAMESPACE-manifest`)
 - `CLAUDE_ALT_MANIFEST` (default: `$CLAUDE_ALT_SKILLS_DIR/.$CLAUDE_NAMESPACE-manifest`)
 - `CLAUDE_MD` (default: `$HOME/.claude/CLAUDE.md`)
+- `CLAUDE_PLANNOTATOR_INBOX_MD` (default: `$HOME/.claude/rules/plannotator-inbox.md`)
 - `CODEX_HOME` (default: `$HOME/.codex`)
 - `CODEX_SKILLS_DIR` (default: `$CODEX_HOME/skills`)
 - `CODEX_NAMESPACE` (default: `skills-pay-the-bills`)
@@ -80,7 +82,7 @@ make deploy-codex
 make deploy-all
 ```
 
-`deploy-claude` and `deploy-codex` (and so `deploy-all`) also replace `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, respectively, with a symlink to this repo's `DEFAULT_INSTRUCTIONS.md`, so edits apply without redeploying. Moving the repo breaks the link; redeploy to fix it.
+`deploy-claude` and `deploy-codex` (and so `deploy-all`) also replace `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, respectively, with a symlink to this repo's `DEFAULT_INSTRUCTIONS.md`, so edits apply without redeploying. `deploy-claude` also links `~/.claude/rules/plannotator-inbox.md` to `PLANNOTATOR-INBOX.md` the same way. Moving the repo breaks the link; redeploy to fix it.
 
 After deploying, open a new Bash shell or reload the alias file, then run:
 

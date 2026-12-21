@@ -2,6 +2,7 @@ SHELL := /bin/sh
 
 SKILLS_SRC ?= skills
 INSTRUCTIONS_SRC ?= DEFAULT_INSTRUCTIONS.md
+PLANNOTATOR_INBOX_SRC ?= PLANNOTATOR-INBOX.md
 ALIASES_FILE ?= $(HOME)/.bash_aliases
 
 COPILOT_SKILLS_DIR ?= $(HOME)/.copilot/skills
@@ -14,6 +15,7 @@ CLAUDE_NAMESPACE ?= skills-pay-the-bills
 CLAUDE_MANIFEST ?= $(CLAUDE_SKILLS_DIR)/.$(CLAUDE_NAMESPACE)-manifest
 CLAUDE_ALT_MANIFEST ?= $(CLAUDE_ALT_SKILLS_DIR)/.$(CLAUDE_NAMESPACE)-manifest
 CLAUDE_MD ?= $(HOME)/.claude/CLAUDE.md
+CLAUDE_PLANNOTATOR_INBOX_MD ?= $(HOME)/.claude/rules/plannotator-inbox.md
 
 CODEX_HOME ?= $(HOME)/.codex
 CODEX_SKILLS_DIR ?= $(CODEX_HOME)/skills
@@ -44,6 +46,9 @@ deploy-claude: update-aliases
 	@mkdir -p "$(dir $(CLAUDE_MD))"
 	@ln -sf "$(abspath $(INSTRUCTIONS_SRC))" "$(CLAUDE_MD)"
 	@echo "Linked $(CLAUDE_MD) -> $(abspath $(INSTRUCTIONS_SRC))"
+	@mkdir -p "$(dir $(CLAUDE_PLANNOTATOR_INBOX_MD))"
+	@ln -sf "$(abspath $(PLANNOTATOR_INBOX_SRC))" "$(CLAUDE_PLANNOTATOR_INBOX_MD)"
+	@echo "Linked $(CLAUDE_PLANNOTATOR_INBOX_MD) -> $(abspath $(PLANNOTATOR_INBOX_SRC))"
 
 deploy-codex: update-aliases
 	@sh scripts/deploy-flat.sh "$(SKILLS_SRC)" "$(CODEX_TARGET_DIR)" "$(CODEX_MANIFEST)"
