@@ -12,7 +12,7 @@ DO NOT:
 - Run review skills after you are done
 
 1. Find the changes to analyze: the context the user gives (a branch, uncommitted changes, a commit, a range, or types of files). If none is given, use the entire feature branch, diffed against the main branch.
-2. Find the user-facing text added in those changes: UI labels, messages, errors, prompts, CLI help and output, notifications, emails. Skip code comments, identifiers, and internal logs.
+2. Find the user-facing text added in those changes: UI labels, messages, errors, prompts, CLI help and output, notifications, emails. Skip code comments, identifiers, and internal logs - unless directed to do so.
 3. Flag each string that reads confusing, clunky, or awkward. Leave clear strings out.
 4. Show the findings as a numbered table:
 
