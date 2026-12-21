@@ -21,6 +21,7 @@
 # TESTS
 - Use test-driven Development with strict red-green-refactor cycle using integration tests. Do not trigger TDD for documentation-only, configuration-only changes, or front-end-facing code.
 - Avoid writing tests that assert exact UI copy or application strings, unless the string itself represents a critical business contract or dynamic output
+- Do not create tests that can never fail
 
 # CODE COMMENTS
 - Default to no comment. Code shows *how*; comment only to carry *why* — a non-obvious constraint, deliberate deviation, gotcha, or workaround.
