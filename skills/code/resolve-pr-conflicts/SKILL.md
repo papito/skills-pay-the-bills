@@ -1,6 +1,7 @@
 ---
 name: resolve-pr-conflicts
 description: Resolve a pull request’s merge conflicts.
+---
 
 # Resolve PR conflicts
 
