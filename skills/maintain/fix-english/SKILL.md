@@ -1,6 +1,6 @@
 ---
 name: fix-english
-description: Find confusing or awkward user-facing text on the branch and suggest better wording.
+description: Find confusing or awkward user-facing text and suggest better wording.
 ---
 
 <what-to-do>
@@ -9,10 +9,10 @@ DO:
 - Make sure the changes are reflected in the reference use messages file - if the project has one
 
 DO NOT:
-- Run review skills after you are done
+- Run any review skills after making changes (including self-review)
 
 1. Find the changes to analyze: the context the user gives (a branch, uncommitted changes, a commit, a range, or types of files). If none is given, use the entire feature branch, diffed against the main branch.
-2. Find the user-facing text added in those changes: UI labels, messages, errors, prompts, CLI help and output, notifications, emails. Skip code comments, identifiers, and internal logs - unless directed to do so.
+2. Find the user-facing text added in those changes: UI labels, messages, errors, prompts, CLI help and output, notifications, emails. 
 3. Flag each string that reads confusing, clunky, or awkward. Leave clear strings out.
 4. Show the findings as a numbered table:
 
