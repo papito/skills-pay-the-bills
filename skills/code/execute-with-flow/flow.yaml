@@ -4,7 +4,7 @@ execution:
 
   # Applies only with a VCS; otherwise commits are skipped for the run.
   # Allowed:
-  #   never           — Do not commit.
+  #   never            — Do not commit.
   #   after_each_group — Commit each completed group of related tasks and any final review fixes.
   #   after_all_tasks  — Commit once after all required work is complete.
   commit: after_each_group
@@ -16,3 +16,7 @@ execution:
 
     # Name of an available code review skill; used when either flag above is true.
     skill: self-review
+
+    # Hotshot only: lowest finding severity fixed automatically; lower findings are only reported.
+    # Allowed: none (report only), nit, low, medium, high, critical
+    auto_fix_min_severity: high

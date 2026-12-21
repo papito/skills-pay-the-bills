@@ -16,7 +16,7 @@ The three modes set the level of user interaction:
 | --- | --- | --- | --- |
 | Interaction | None after setup, except ambiguities or checks that keep failing | Approves each completed task and any review fixes | Works through each edit with the agent |
 | Implements a task | One subagent per task | One subagent per task | Parent (see "Flow mode") |
-| Review findings | Fix all | User selects which to fix | User selects which to fix |
+| Review findings | Fix those at or above the minimum severity; report the rest | User selects which to fix | Same as Cautious |
 | Applies review fixes | New subagent, given the findings and the reviewed diff | Same as Hotshot | Parent, directly (see "Review fixes") |
 | Task approval | None | Present the completed task and wait for approval | None; summarize how acceptance criteria were met and report check results |
 | Cleanup pass | New subagent applies it | New subagent applies it; present the result and wait for approval | Parent, through the edit loop |
@@ -31,7 +31,7 @@ Check delegation availability during setup. If subagents are unavailable or not 
 Use these rules for setup, review selections, task approvals, and edit checkpoints:
 
 - Use an available structured question tool when its permitted uses and supported choices fit the question. Follow the harness's restrictions on tool use, modes, and waiting; do not assume a tool exists from its name or switch harness modes just to enable it.
-- Supply explicit option labels and short descriptions. Respect question and option limits: split independent questions, use a secondary menu, or fall back to numbered text. Keep every choice reachable; do not truncate the edit menu or review findings.
+- Supply explicit option labels and short descriptions. Respect question and option limits: split independent questions, use a secondary menu, or fall back to numbered text. Keep every choice reachable; do not truncate the edit menu, review findings, or preference choices. A free-text "Other" option does not make a choice reachable.
 - When a structured tool does not fit, is unavailable, or fails to collect an answer, present the content, the question, and numbered options in the final message and end the turn for the user's response. Accept option numbers, labels, or an unambiguous free-text answer.
 - For a required choice, a displayed prompt, preselected option, timeout, cancellation, or empty tool response is not an answer or approval. Keep it unresolved; use the text fallback if the tool cannot collect the required response. With an asynchronous question, wait for the actual reply before dependent work.
 
@@ -58,6 +58,7 @@ Preferences live in `flow.yaml` at the root of the project the user is working o
 | `execution.reviews.after_each_group` | `true`, `false` | Review after each group? Yes / No |
 | `execution.reviews.entire_plan` | `true`, `false` | Review the entire plan after all tasks? Yes / No |
 | `execution.reviews.skill` | Name of a code review skill available in this session | Which review skill (choose one): the available code review skills, `self-review` first when available |
+| `execution.reviews.auto_fix_min_severity` | `none`, `nit`, `low`, `medium`, `high`, `critical` | Lowest finding severity Hotshot fixes automatically (choose one): None, report only; Nit, fix all; Low; Medium; High; Critical, fix only critical |
 
 When both review flags are unresolved, adapt the question to the available UI:
 
@@ -65,11 +66,13 @@ When both review flags are unresolved, adapt the question to the available UI:
 - Single selection with room for four options: "No reviews" (`false`, `false`), "After each group" (`true`, `false`), "Entire plan" (`false`, `true`), or "Both" (`true`, `true`), in field order from the table.
 - Otherwise use the two Yes/No questions in the table. If one flag is already resolved, ask only for the other.
 
+Offer all six minimum-severity choices. If the tool cannot fit them, offer "None", "Nit", "Low", and "Medium or higher", then for the last ask "Medium", "High", or "Critical" in a follow-up.
+
 Resolution:
 
 1. Read the file; if absent, treat every field as missing. Missing, null, or unsupported values are unresolved; `false` is a valid review value. Saved values are candidates until accepted for this run. Explicit preferences from the current conversation override saved values.
 2. If the file supplied valid, applicable values not overridden by the conversation, show a compact summary of them and any conversation overrides, marking missing values as unresolved. Defer the review skill to step 3. State disabled reviews explicitly. Offer "Use these settings" or "Change settings" and wait; skip this question if no saved candidates remain in the summary. Using the settings accepts only the values shown. For changes, ask which settings to change unless already specified; keep the other displayed values and reopen only the selected fields. If the user rejects all saved settings, reopen all applicable saved fields. Preserve explicit conversation preferences unless the user changes them.
-3. Ask only for unresolved applicable fields using "User questions" and the preference questions above, and wait. Never use the example's values or rejected saved values as defaults, and do not ask for confirmation again after collecting answers. Ask the review-skill question in a separate round after both review flags are resolved, never in the same batch as the review-timing questions. Offer a retained valid saved review skill for acceptance or replacement in that round; skip the question if the user already chose an available skill in this conversation.
+3. Ask only for unresolved applicable fields using "User questions" and the preference questions above, and wait. Never use the example's values or rejected saved values as defaults, and do not ask for confirmation again after collecting answers. Ask the review-skill and minimum-severity questions in a separate round after both review flags are resolved, never in the same batch as the review-timing questions. Offer a retained valid saved review skill for acceptance or replacement in that round; skip the question if the user already chose an available skill in this conversation.
 4. Save all resolved preferences to the same `flow.yaml` before implementation starts, creating it if needed. Preserve values of inapplicable fields, unrelated keys, and comments where possible, but remove the obsolete `execution.reviews.after_each_task` key, which is never read. If the existing YAML cannot be parsed, resolve that first.
 5. If the user changes preferences later, update the file and use the new values from then on.
 
@@ -78,6 +81,7 @@ Setup is complete only when the groups are settled, all applicable preferences a
 Applicability:
 - `execution.commit` applies only when a VCS is present. Without one, explain that commits are unavailable, use `never` as the effective policy, skip resolving or confirming the field, and continue implementation, snapshots, and reviews without initializing a repository. "Commit policy" below means the effective policy.
 - The review flags are independent; both `false` disables reviews. `execution.reviews.skill` applies only when at least one review flag is `true` and a code review skill is available. Otherwise do not ask for, confirm, or require it, even if missing; leave any saved value in place.
+- `execution.reviews.auto_fix_min_severity` applies only when `execution.mode` is `hotshot` and `execution.reviews.skill` applies; otherwise treat it like an inapplicable review skill.
 - If reviews are enabled but no code review skill is available, warn the user and skip reviews for this run, keeping the resolved flags.
 
 ## Snapshots
@@ -111,7 +115,7 @@ The pass runs whether or not reviews are enabled; skip it for groups whose tasks
 
 ## Code reviews
 
-Each review runs in a new subagent given the exact skill name from `execution.reviews.skill` and the group's diff (per-group) or the whole plan's diff (holistic). Instruct it to return only numbered findings in a table, without asking the user questions or implementing fixes. The parent presents the findings and handles selection and fixes per the mode table. When there are findings in Cautious or Flow mode, use "User questions" to offer fixing all, selected finding numbers, or none; ask for numbers if selection needs a second round. Resolve selected findings before the next group. Skip reviews when no code review skill is available (warn if not already warned) and for groups whose tasks are all dedicated only to documentation. If the selected skill is not available, ask the user to pick another available one and save it to `flow.yaml`.
+Each review runs in a new subagent given the exact skill name from `execution.reviews.skill` and the group's diff (per-group) or the whole plan's diff (holistic). Instruct it to return only numbered findings in a table, each rated NIT, LOW, MEDIUM, HIGH, or CRITICAL, without asking the user questions or implementing fixes. The parent presents the findings and handles selection and fixes per the mode table. In Hotshot, findings at or above `execution.reviews.auto_fix_min_severity` count as selected and are fixed without asking; report the rest as not fixed (`none` fixes nothing). When there are findings in Cautious or Flow mode, use "User questions" to offer fixing all, selected finding numbers, or none; ask for numbers if selection needs a second round. Resolve selected findings before the next group. Skip reviews when no code review skill is available (warn if not already warned) and for groups whose tasks are all dedicated only to documentation. If the selected skill is not available, ask the user to pick another available one and save it to `flow.yaml`.
 
 If a review would otherwise run but independent subagents are unavailable, ask during setup (or when availability changes) whether the parent should review using the selected skill or reviews should be skipped for this run. Keep saved review flags unchanged for this fallback. Identify parent reviews as such; they are not independent reviews. Apply the same findings and fix-selection rules.
 
@@ -165,7 +169,7 @@ Annotations help the user understand the pending diff. They exist only in the ch
 - Skip trivial or duplicative notes: lines that are clear on their own, restatements of code in prose, imports and boilerplate, and anything already in the checkpoint's "What and why" or in comments inside the diff. Annotate a repeated or parallel pattern (such as a run of `print` calls) once at its first occurrence, if at all. If nothing merits a note, say so rather than padding.
 
 ### Switching mode mid-run
-Switching accepts the pending edit as in step 4. Then update `execution.mode` in `flow.yaml` (other preferences unchanged), finish the current task or cleanup pass directly as the parent without further checkpoints, run its checks, and take the snapshot. From its approval step onward apply the new mode's rules, and from the next task on use subagents as the new mode requires. The loop does not resume unless the user explicitly asks to return to Flow.
+Switching accepts the pending edit as in step 4. Then update `execution.mode` in `flow.yaml` (other preferences unchanged; when switching to Hotshot, resolve and save `execution.reviews.auto_fix_min_severity` first if it applies and is unresolved), finish the current task or cleanup pass directly as the parent without further checkpoints, run its checks, and take the snapshot. From its approval step onward apply the new mode's rules, and from the next task on use subagents as the new mode requires. The loop does not resume unless the user explicitly asks to return to Flow.
 
 ### Review fixes
 Selecting findings authorizes the parent to fix them directly, without the loop. Afterwards write one visible summary covering each fixed finding: its number, `path:line` locations, what changed and why, and the diff in a fenced `diff` block.
