@@ -7,6 +7,7 @@ Repository of agent skills, organized by domain:
 - `maintain/`
 - `plan/`
 - `review/`
+- `workflow/`
 - `write/`
 
 ## Skills Table of Contents
@@ -27,7 +28,6 @@ Repository of agent skills, organized by domain:
 - [`fix-english`](skills/maintain/fix-english/SKILL.md) - Suggest clearer, shorter wording for user-facing text.
 - [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Remove redundant comments and keep the context readers need.
 - [`improve-docs`](skills/maintain/improve-docs/SKILL.md) - Make documentation clearer, shorter, and more accurate.
-- [`update-agent-instructions`](skills/maintain/update-agent-instructions/SKILL.md) - Bring `AGENTS.md` or `CLAUDE.md` in sync with the codebase.
 
 ### plan
 
@@ -45,6 +45,10 @@ Repository of agent skills, organized by domain:
 - [`explain-changes`](skills/review/explain-changes/SKILL.md) - Briefly explain how features on the current branch work.
 - [`quiz-me-on-your-code`](skills/review/quiz-me-on-your-code/SKILL.md) - Quiz the user on how recently changed code works.
 - [`self-review`](skills/review/self-review/SKILL.md) - Review code changes and report numbered findings by severity.
+
+### workflow
+
+- [`handoff`](skills/workflow/handoff/SKILL.md) - Summarize the conversation so another agent can continue the work. From [mattpocock/skills](https://github.com/mattpocock/skills).
 
 ### write
 
