@@ -125,6 +125,7 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 - Deliverable: plan path, report path, or playground path.
 - PR URL, whatever the status, or that no PR was created.
 - Paths of any [other plans](#other-plans).
+- Bugs and improvements found along the way and left unfixed.
 - Open questions or blockers.
 
 With an integration suite, also return one batch-level integration result: pass or fail, the merged branches, the worktree path, and any failing tests or conflicts.

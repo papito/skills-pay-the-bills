@@ -10,6 +10,7 @@ DO:
 
 DO NOT:
 - Run any review skills after making changes (including self-review)
+- Process files that are intermediate artifacts - plans, playgrounds, etc
 
 1. Find the changes to analyze: the context the user gives (a branch, uncommitted changes, a commit, a range, or types of files). If none is given, use the entire feature branch, diffed against the main branch.
 2. Find the user-facing text added in those changes: UI labels, messages, errors, prompts, CLI help and output, notifications, emails. 

@@ -20,7 +20,7 @@ Repository of agent skills, organized by domain:
 
 ### integrations
 
-- [`altitude-trello-hustle`](skills/integrations/altitude-trello-hustle/SKILL.md) - Trello/Hustle workflow
+- [`altitude-hustle`](skills/integrations/altitude-hustle/SKILL.md) - Run `hustle` on Altitude tasks from Trello (`trello`) or from named plans in `plans/todo`, then mark each done at its source.
 
 ### maintain
 
