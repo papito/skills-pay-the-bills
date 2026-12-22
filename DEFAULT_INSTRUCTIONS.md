@@ -2,6 +2,7 @@
 - Commit work unless it's specifically allowed in a session
 - Reference line numbers when writing documentation
 - Delete anything outside the project tree being worked on
+- Alter playground HTML files, outside generating them or working on them when asked directly
 
 # ALWAYS
 - Be thorough
