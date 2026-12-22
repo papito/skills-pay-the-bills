@@ -14,41 +14,43 @@ Repository of agent skills, organized by domain:
 ### code
 
 - [`execute-with-flow`](skills/code/execute-with-flow/SKILL.md) - Implement an existing plan in hotshot, cautious, or flow mode. [Setup](skills/code/execute-with-flow/SKILL.md#execution-preferences), [menus and fallbacks](skills/code/execute-with-flow/SKILL.md#user-questions), [Flow workflow](skills/code/execute-with-flow/SKILL.md#flow-mode).
-- [`hustle`](skills/code/hustle/SKILL.md) - Work through a batch of tasks in separate git worktrees by planning, executing plans, or building playgrounds, without knowing where the tasks came from. 
-- [`ponytail`](skills/code/ponytail/SKILL.md) - Make the smallest change that fully solves the task, in `lite`, `full`, or `ultra` mode. From [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail).
-- [`resolve-pr-conflicts`](skills/code/resolve-pr-conflicts/SKILL.md) - Resolve a pull request's merge conflicts with its base branch, leave the merge uncommitted, and report what was resolved, how and why.
+- [`hustle`](skills/code/hustle/SKILL.md) - Plan, implement, investigate, or prototype tasks in separate Git worktrees.
+- [`ponytail`](skills/code/ponytail/SKILL.md) - Make the smallest change that fully solves the task. From [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail).
+- [`resolve-pr-conflicts`](skills/code/resolve-pr-conflicts/SKILL.md) - Resolve a pull request's merge conflicts and leave the merge uncommitted.
 
 ### integrations
 
-- [`altitude-hustle`](skills/integrations/altitude-hustle/SKILL.md) - Run `hustle` on Altitude tasks from Trello (`trello`) or from named plans in `plans/todo`, then mark each done at its source.
+- [`altitude-hustle`](skills/integrations/altitude-hustle/SKILL.md) - Run `hustle` on Altitude tasks from Trello or `plans/todo` and mark them done at the source.
 
 ### maintain
 
-- [`fix-english`](skills/maintain/fix-english/SKILL.md) - Find confusing or awkward user-facing text on the branch; list numbered rewrites (better and shorter) and ask which to apply.
-- [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Clean up code comments.
-- [`update-agent-instructions`](skills/maintain/update-agent-instructions/SKILL.md) - Update root agent-instruction files (such as `AGENTS.md`/`CLAUDE.md`) with minimal, codebase-aligned changes.
+- [`fix-english`](skills/maintain/fix-english/SKILL.md) - Suggest clearer, shorter wording for user-facing text.
+- [`fix-english-comments`](skills/maintain/fix-english-comments/SKILL.md) - Flag confusing or awkward code comments and suggest rewrites.
+- [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Remove redundant comments and keep the context readers need.
+- [`improve-docs`](skills/maintain/improve-docs/SKILL.md) - Make documentation clearer, shorter, and more accurate.
+- [`update-agent-instructions`](skills/maintain/update-agent-instructions/SKILL.md) - Bring `AGENTS.md` or `CLAUDE.md` in sync with the codebase.
 
 ### plan
 
-- [`domain-modeling`](skills/plan/domain-modeling/SKILL.md) - Challenge terms against `GLOSSARY.md`, update it as terms are settled, and record hard-to-reverse decisions as ADRs. From [mattpocock/skills](https://github.com/mattpocock/skills).
-- [`grill-me`](skills/plan/grill-me/SKILL.md) - Challenge a plan against project domain language, update glossary documentation, and save a refined implementation plan in `plans/`.
-- [`grill-me-fast`](skills/plan/grill-me-fast/SKILL.md) - Use `grill-me` with self-selected answers and save an execution plan in `plans/` with the questions, choices, alternatives, and rationale.
-- [`grilling`](skills/plan/grilling/SKILL.md) - Interview the user in rounds of numbered questions until you share an understanding of the plan. Unlike `grill-me`, it asks several questions at once and saves no plan. From [mattpocock/skills](https://github.com/mattpocock/skills).
-- [`prototype`](skills/plan/prototype/SKILL.md) - Build throwaway code that answers a design question: a clickable HTML demo for logic, or switchable variants for UI. From [mattpocock/skills](https://github.com/mattpocock/skills).
-- [`research`](skills/plan/research/SKILL.md) - Have a background agent answer a question from primary sources and save cited findings as Markdown in the repo. From [mattpocock/skills](https://github.com/mattpocock/skills).
-- [`setup-matt-pocock-skills`](skills/plan/setup-matt-pocock-skills/SKILL.md) - Set up a repo's issue tracker, triage labels, and domain docs for `wayfinder`. From [mattpocock/skills](https://github.com/mattpocock/skills).
-- [`wayfinder`](skills/plan/wayfinder/SKILL.md) - Plan work too big for one session as a map of decision tickets in the issue tracker, then resolve one ticket per session. Uses `grilling`, `domain-modeling`, `research`, and `prototype`. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`domain-modeling`](skills/plan/domain-modeling/SKILL.md) - Refine domain terminology and record hard-to-reverse decisions. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`grill-me`](skills/plan/grill-me/SKILL.md) - Ask planning questions one at a time and save an implementation plan.
+- [`grill-me-fast`](skills/plan/grill-me-fast/SKILL.md) - Run `grill-me` using the agent's recommended answers and save the plan.
+- [`grilling`](skills/plan/grilling/SKILL.md) - Stress-test a plan, decision, or idea in rounds of questions. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`prototype`](skills/plan/prototype/SKILL.md) - Build a throwaway demo to answer a design question. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`research`](skills/plan/research/SKILL.md) - Answer a question using primary sources and save cited findings in the repo. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`setup-matt-pocock-skills`](skills/plan/setup-matt-pocock-skills/SKILL.md) - Configure the issue tracker, triage labels, and domain docs. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`wayfinder`](skills/plan/wayfinder/SKILL.md) - Plan large efforts by tracking and resolving decisions in the issue tracker. From [mattpocock/skills](https://github.com/mattpocock/skills).
 
 ### review
 
-- [`explain-changes`](skills/review/explain-changes/SKILL.md) - Briefly explain how the features on the current branch are implemented, light on technical detail.
-- [`self-review`](skills/review/self-review/SKILL.md) - Review branch changes for quality, correctness, performance, security, and code smells; save numbered findings in `PR-SELF-REVIEW.md` and ask which issues to fix.
-- [`quiz-me-on-your-code`](skills/review/quiz-me-on-your-code/SKILL.md) - Quiz the user on recently written/modified code to verify understanding.
+- [`explain-changes`](skills/review/explain-changes/SKILL.md) - Briefly explain how features on the current branch work.
+- [`quiz-me-on-your-code`](skills/review/quiz-me-on-your-code/SKILL.md) - Quiz the user on how recently changed code works.
+- [`self-review`](skills/review/self-review/SKILL.md) - Review code changes and report numbered findings by severity.
 
 ### write
 
-- [`editor`](skills/write/editor/SKILL.md) - Critique writing with a rating, specific weaknesses, strengths, and concrete revision suggestions.
-- [`grammar`](skills/write/grammar/SKILL.md) - Find grammar issues, typos, and closely repeated words; list numbered findings with suggested fixes and ask which to apply.
+- [`editor`](skills/write/editor/SKILL.md) - Rate a piece of writing and suggest specific revisions.
+- [`grammar`](skills/write/grammar/SKILL.md) - Flag grammar errors, typos, and words repeated too close together.
 
 ### Prerequisites
 - `make`
