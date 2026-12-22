@@ -25,7 +25,6 @@ Repository of agent skills, organized by domain:
 ### maintain
 
 - [`fix-english`](skills/maintain/fix-english/SKILL.md) - Suggest clearer, shorter wording for user-facing text.
-- [`fix-english-comments`](skills/maintain/fix-english-comments/SKILL.md) - Flag confusing or awkward code comments and suggest rewrites.
 - [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Remove redundant comments and keep the context readers need.
 - [`improve-docs`](skills/maintain/improve-docs/SKILL.md) - Make documentation clearer, shorter, and more accurate.
 - [`update-agent-instructions`](skills/maintain/update-agent-instructions/SKILL.md) - Bring `AGENTS.md` or `CLAUDE.md` in sync with the codebase.
