@@ -30,8 +30,14 @@ Repository of agent skills, organized by domain:
 
 ### plan
 
+- [`domain-modeling`](skills/plan/domain-modeling/SKILL.md) - Challenge terms against `GLOSSARY.md`, update it as terms are settled, and record hard-to-reverse decisions as ADRs. From [mattpocock/skills](https://github.com/mattpocock/skills).
 - [`grill-me`](skills/plan/grill-me/SKILL.md) - Challenge a plan against project domain language, update glossary documentation, and save a refined implementation plan in `plans/`.
 - [`grill-me-fast`](skills/plan/grill-me-fast/SKILL.md) - Use `grill-me` with self-selected answers and save an execution plan in `plans/` with the questions, choices, alternatives, and rationale.
+- [`grilling`](skills/plan/grilling/SKILL.md) - Interview the user in rounds of numbered questions until you share an understanding of the plan. Unlike `grill-me`, it asks several questions at once and saves no plan. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`prototype`](skills/plan/prototype/SKILL.md) - Build throwaway code that answers a design question: a clickable HTML demo for logic, or switchable variants for UI. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`research`](skills/plan/research/SKILL.md) - Have a background agent answer a question from primary sources and save cited findings as Markdown in the repo. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`setup-matt-pocock-skills`](skills/plan/setup-matt-pocock-skills/SKILL.md) - Set up a repo's issue tracker, triage labels, and domain docs for `wayfinder`. From [mattpocock/skills](https://github.com/mattpocock/skills).
+- [`wayfinder`](skills/plan/wayfinder/SKILL.md) - Plan work too big for one session as a map of decision tickets in the issue tracker, then resolve one ticket per session. Uses `grilling`, `domain-modeling`, `research`, and `prototype`. From [mattpocock/skills](https://github.com/mattpocock/skills).
 
 ### review
 
