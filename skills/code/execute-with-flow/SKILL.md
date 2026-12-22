@@ -14,9 +14,9 @@ The three modes set the level of user interaction:
 
 | | Hotshot | Cautious | Flow |
 | --- | --- | --- | --- |
-| Interaction | None after setup, except ambiguities or checks that keep failing | Approves each completed task and any review fixes | Works through each edit with the agent |
+| Interaction | None after setup, except ambiguities, checks that keep failing, or review findings under `ask` | Approves each completed task and any review fixes | Works through each edit with the agent |
 | Implements a task | One subagent per task | One subagent per task | Parent (see "Flow mode") |
-| Review findings | Fix those at or above the minimum severity; report the rest | User selects which to fix | Same as Cautious |
+| Review findings | Fix those at or above the minimum severity and report the rest; under `ask`, same as Cautious | User selects which to fix | Same as Cautious |
 | Applies review fixes | New subagent, given the findings and the reviewed diff | Same as Hotshot | Parent, directly (see "Review fixes") |
 | Task approval | None | Present the completed task and wait for approval | None; summarize how acceptance criteria were met and report check results |
 | Cleanup pass | New subagent applies it | New subagent applies it; present the result and wait for approval | Parent, through the edit loop |
@@ -58,7 +58,7 @@ Preferences live in `flow.yaml` at the root of the project the user is working o
 | `execution.reviews.after_each_group` | `true`, `false` | Review after each group? Yes / No |
 | `execution.reviews.entire_plan` | `true`, `false` | Review the entire plan after all tasks? Yes / No |
 | `execution.reviews.skill` | Name of a code review skill available in this session | Which review skill (choose one): the available code review skills, `self-review` first when available |
-| `execution.reviews.auto_fix_min_severity` | `none`, `nit`, `low`, `medium`, `high`, `critical` | Lowest finding severity Hotshot fixes automatically (choose one): None, report only; Nit, fix all; Low; Medium; High; Critical, fix only critical |
+| `execution.reviews.auto_fix_min_severity` | `ask`, `nit`, `low`, `medium`, `high`, `critical` | Lowest finding severity Hotshot fixes automatically (choose one): Ask, halt until you decide what to fix; Nit, fix all; Low; Medium; High; Critical, fix only critical |
 
 When both review flags are unresolved, adapt the question to the available UI:
 
@@ -66,7 +66,7 @@ When both review flags are unresolved, adapt the question to the available UI:
 - Single selection with room for four options: "No reviews" (`false`, `false`), "After each group" (`true`, `false`), "Entire plan" (`false`, `true`), or "Both" (`true`, `true`), in field order from the table.
 - Otherwise use the two Yes/No questions in the table. If one flag is already resolved, ask only for the other.
 
-Offer all six minimum-severity choices. If the tool cannot fit them, offer "None", "Nit", "Low", and "Medium or higher", then for the last ask "Medium", "High", or "Critical" in a follow-up.
+Offer all six minimum-severity choices. If the tool cannot fit them, offer "Ask", "Nit", "Low", and "Medium or higher", then for the last ask "Medium", "High", or "Critical" in a follow-up.
 
 Resolution:
 
@@ -115,7 +115,7 @@ The pass runs whether or not reviews are enabled; skip it for groups whose tasks
 
 ## Code reviews
 
-Each review runs in a new subagent given the exact skill name from `execution.reviews.skill` and the group's diff (per-group) or the whole plan's diff (holistic). Instruct it to return only numbered findings in a table, each rated NIT, LOW, MEDIUM, HIGH, or CRITICAL, without asking the user questions or implementing fixes. The parent presents the findings and handles selection and fixes per the mode table. In Hotshot, findings at or above `execution.reviews.auto_fix_min_severity` count as selected and are fixed without asking; report the rest as not fixed (`none` fixes nothing). When there are findings in Cautious or Flow mode, use "User questions" to offer fixing all, selected finding numbers, or none; ask for numbers if selection needs a second round. Resolve selected findings before the next group. Skip reviews when no code review skill is available (warn if not already warned) and for groups whose tasks are all dedicated only to documentation. If the selected skill is not available, ask the user to pick another available one and save it to `flow.yaml`.
+Each review runs in a new subagent given the exact skill name from `execution.reviews.skill` and the group's diff (per-group) or the whole plan's diff (holistic). Instruct it to return only numbered findings in a table, each rated NIT, LOW, MEDIUM, HIGH, or CRITICAL, without asking the user questions or implementing fixes. The parent presents the findings and handles selection and fixes per the mode table. In Hotshot, unless `execution.reviews.auto_fix_min_severity` is `ask`, findings at or above it count as selected and are fixed without asking; report the rest as not fixed. When there are findings in Cautious or Flow mode, or in Hotshot under `ask`, use "User questions" to offer fixing all, selected finding numbers, or none, and halt until the user decides; ask for numbers if selection needs a second round. Resolve selected findings before the next group. Skip reviews when no code review skill is available (warn if not already warned) and for groups whose tasks are all dedicated only to documentation. If the selected skill is not available, ask the user to pick another available one and save it to `flow.yaml`.
 
 If a review would otherwise run but independent subagents are unavailable, ask during setup (or when availability changes) whether the parent should review using the selected skill or reviews should be skipped for this run. Keep saved review flags unchanged for this fallback. Identify parent reviews as such; they are not independent reviews. Apply the same findings and fix-selection rules.
 
