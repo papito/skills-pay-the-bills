@@ -19,7 +19,7 @@ Select items as in the source's **Task selection**. Invoke `hustle` with the inp
 
 Match each task `hustle` returns to its item by source link. Through Plannotator, report each item's PR URL, or state that no PR was created. When the task is completed, mark the item done as in the source's **Completion**. Leave blocked or incomplete items where they are. Report failed completions through the Inbox.
 
-Handle work `hustle` reports finding along the way as in the source's **Discovered work**.
+Handle work `hustle` reports finding along the way as in [DISCOVERED-WORK.md](./DISCOVERED-WORK.md).
 
 ## Plannotator Inbox
 

@@ -14,12 +14,6 @@ One task per selected card: the title as name, the description, the card URL as 
 
 Use the saved `Done` list ID to move the card.
 
-## Discovered work
-
-Once every task has returned, gather the work `hustle` reported finding along the way, such as bugs, improvements, or saved follow-up plans, and sort each item as a bug or an improvement. Skip any item that matches an open card already in the `Bugs` or `Improvements` list. Through the Inbox, offer to file the rest, listing each item's title, kind, and the card it came from.
-
-File the approved items as two cards with the exact `automated` label: one in the open `Bugs` list listing every bug, and one in the open `Improvements` list listing every improvement. For each item, give what was found, the source card's URL, and any follow-up plan path. Create no card for a kind with no items. If a list or the label has no unique match, or a card fails to be created, report it through the Inbox.
-
 ## Thread identifier
 
 The card title and URL.
