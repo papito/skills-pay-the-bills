@@ -10,7 +10,7 @@
 - Ask clarifying questions when ambiguities arise
 - Log on INFO important events and log on DEBUG events that may be useful for debugging. Avoid logging on DEBUG events that are too noisy to be useful (use TRACE if available).
 - Spawn subagents with the same model and effort if possible (unless otherwise noted)
-- When generating user-facing strings, comments, test names, and documentation, always invoke the "fix-english" skill with Opus 5.6 on medium and choose the shorter version
+- When generating user-facing strings, comments, test names, and documentation, always invoke the "fix-english" skill with current model but on MEDIUM effort.
 - Present alternative options if there may be better ones
 - Present cutting-edge choices if any
 - Use the self-review skill to perform reviews and do not prompt me about this

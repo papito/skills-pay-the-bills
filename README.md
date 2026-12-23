@@ -25,7 +25,9 @@ Repository of agent skills, organized by domain:
 
 ### maintain
 
+- [`codebase-design`](skills/maintain/codebase-design/SKILL.md) - Design modules with small interfaces that are easy to test. From [mattpocock/skills](https://github.com/mattpocock/skills).
 - [`fix-english`](skills/maintain/fix-english/SKILL.md) - Suggest clearer, shorter wording for user-facing text.
+- [`improve-codebase-architecture`](skills/maintain/improve-codebase-architecture/SKILL.md) - Find architecture improvements, present them in an HTML report, and plan the one you pick. From [mattpocock/skills](https://github.com/mattpocock/skills).
 - [`improve-comments`](skills/maintain/improve-comments/SKILL.md) - Remove redundant comments and keep the context readers need.
 - [`improve-docs`](skills/maintain/improve-docs/SKILL.md) - Make documentation clearer, shorter, and more accurate.
 
@@ -42,7 +44,7 @@ Repository of agent skills, organized by domain:
 
 ### review
 
-- [`explain-changes`](skills/review/explain-changes/SKILL.md) - Briefly explain how features on the current branch work.
+- [`explain-like-i-am-five`](skills/review/explain-like-i-am-five/SKILL.md) - Briefly explain how features on the current branch work.
 - [`quiz-me-on-your-code`](skills/review/quiz-me-on-your-code/SKILL.md) - Quiz the user on how recently changed code works.
 - [`self-review`](skills/review/self-review/SKILL.md) - Review code changes and report numbered findings by severity.
 

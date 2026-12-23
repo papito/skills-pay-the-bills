@@ -23,6 +23,8 @@ Use a numbered list to list the changes, numbered continuously across groups, so
 
 The resulting plan should start with the original goals of the larger task.
 
+Once the plan is final, invoke the `explain-like-i-am-five` skill on it and add the result above the goals as a single `## In plain words` section.
+
 </what-to-do>
 
 <supporting-info>
