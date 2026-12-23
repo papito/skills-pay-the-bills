@@ -46,6 +46,7 @@ Repository of agent skills, organized by domain:
 
 - [`explain-like-i-am-five`](skills/review/explain-like-i-am-five/SKILL.md) - Briefly explain how features on the current branch work.
 - [`quiz-me-on-your-code`](skills/review/quiz-me-on-your-code/SKILL.md) - Quiz the user on how recently changed code works.
+- [`review-feature`](skills/review/review-feature/SKILL.md) - Review existing features in depth and report verified findings by severity.
 - [`self-review`](skills/review/self-review/SKILL.md) - Review code changes and report numbered findings by severity.
 
 ### workflow
