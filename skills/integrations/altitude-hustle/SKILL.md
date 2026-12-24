@@ -1,8 +1,7 @@
 ---
 name: altitude-hustle
-description: Run hustle on Altitude tasks from Trello cards or plans/todo files, then mark each done at its source.
+description: Run hustle on Altitude tasks from Trello cards or plans/todo files, then mark each done at its source. Use only when the user explicitly asks for altitude-hustle.
 argument-hint: "trello | <plan>..."
-disable-model-invocation: true
 ---
 
 # Altitude Hustle

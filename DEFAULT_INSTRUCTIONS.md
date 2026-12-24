@@ -1,8 +1,8 @@
 # NEVER
-- Commit work unless it's specifically allowed in a session
-- Reference line numbers when writing documentation
-- Delete anything outside the project tree being worked on
+- Commit or push work unless it's specifically allowed in a session
 - Alter playground HTML files, outside generating them or working on them when asked directly
+- Take into account plans/ and triage/. Those files are not vetted and do not reflect future work.
+- Assume that you need to create workarounds for backward compatibility - ask first.
 
 # ALWAYS
 - Be thorough
@@ -15,6 +15,10 @@
 - Present cutting-edge choices if any
 - Use the self-review skill to perform reviews and do not prompt me about this
 - Prefer CSS Grid and Flexbox for layout.
+
+# PULL REQUESTS
+- When creating a PR, use the output of "explain-like-i-am-five" skill
+- Must always be titled as "# Description"
 
 # TESTS
 - Use test-driven Development with strict red-green-refactor cycle using integration tests. Do not trigger TDD for documentation-only, configuration-only changes, or front-end-facing code.
