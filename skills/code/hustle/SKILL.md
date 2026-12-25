@@ -1,6 +1,6 @@
 ---
 name: hustle
-description: Work through a batch of tasks in separate git worktrees by planning, executing plans, investigating questions, or building playgrounds.
+description: Work through a batch of tasks in separate git worktrees by planning, executing plans, making small fixes, investigating questions, or building playgrounds.
 ---
 
 # Hustle
@@ -26,7 +26,7 @@ If the repository input is incomplete, ask through the Inbox before processing t
 
 ## Task checks
 
-Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, `Execute`, `Investigate`, or `Playground`), an `Execute` task doesn't name its plan file, or an `Investigate` task doesn't state its question, don't start the task, and ask through the Inbox for the goal and scope.
+Check each task before starting it. If its description doesn't clearly state one goal (`Plan`, `Plan and execute`, `Execute`, `Fix`, `Investigate`, or `Playground`), an `Execute` task doesn't name its plan file, or an `Investigate` task doesn't state its question, don't start the task, and ask through the Inbox for the goal and scope.
 
 ## Slug
 
@@ -36,7 +36,7 @@ Derive each task's slug from its description and any plan it names: a short summ
 
 1. For each task, create a worktree at `<worktree folder>/<slug>` from the local base branch, on branch `<slug>`. If that folder or branch already exists, preserve it and ask through the Inbox whether to reuse it or choose another slug. Before reusing a worktree, verify it belongs to the repository and is on that task's branch. Read the repository's instructions inside each worktree and apply the caller's repository instructions before working on the task.
 2. Handle tasks independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the task's name and slug.
-3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), [Execute](#execute), [Investigate](#investigate), or [Playground](#playground).
+3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), [Execute](#execute), [Fix](#fix), [Investigate](#investigate), or [Playground](#playground).
 4. Report each task's status through Plannotator along with its worktree path and any plan, report, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
 
 ## Other plans
@@ -50,7 +50,7 @@ Use `grill-me-fast` in the worktree to save a ready-to-execute plan under `plans
 ## Plan and execute
 
 Create the plan as in [Plan](#plan), then run that exact plan as in [Execute](#execute).
-
+ 
 ## Execute
 
 Invoke `execute-with-flow` in the worktree with the plan the task names, or the one created for `Plan and execute`. Don't create a new plan. The task's explicit goal authorizes execution. Apply the following resolved preferences in memory for this run. This overrides Flow's preference setup and persistence rules. Skip preference prompts and confirmation, and skip reading, creating, or updating `flow.yaml` throughout the run.
@@ -66,6 +66,17 @@ execution:
 ```
 
 Keep the plan in place as baseline material for execution. Commit only changes made while executing the plan, then [publish the PR](#publish-the-github-pull-request). If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
+
+## Fix
+
+Handle a small task in one pass, without a plan file, `grill-me-fast`, or `execute-with-flow`:
+
+1. Investigate just enough to find the cause or the code to change, and settle on a short list of steps.
+2. Make the smallest change that fully solves the task, and run the relevant checks.
+3. Run `self-review` on the diff, fix what it finds, and commit only this task's changes.
+4. [Publish the PR](#publish-the-github-pull-request).
+
+Make routine decisions yourself and report them with the results. Ask through the Inbox only when there is an obvious problem or an ambiguity that the code and task can't resolve, including when the task turns out too large for a small fix.
 
 ## Investigate
 
@@ -92,7 +103,7 @@ Use a short title that describes the task's goal. Include these sections in the 
 
 - **Goal** — A short description of what the change accomplishes.
 - **Source** — A link to the task's source, only when the caller gave one.
-- **Plan** — The full Markdown of the plan that was run, copied verbatim so it renders in the PR body.
+- **Plan** — The full Markdown of the plan that was run, copied verbatim so it renders in the PR body. For `Fix`, replace this section with **Changes**: what the investigation found and what changed.
 
 When using `gh`, pass the body with `--body-file`.
 
@@ -106,9 +117,9 @@ Report the PR URL through Plannotator and send any publishing blockers to the In
 
 ## Integration check
 
-Run this only when the caller gave an integration suite. Start the check once every `Plan and execute` or `Execute` task has a [ready PR](#publish-the-github-pull-request) or is blocked, and at least one PR is ready. Run it again if a blocked task's PR becomes ready later.
+Run this only when the caller gave an integration suite. Start the check once every `Plan and execute`, `Execute`, or `Fix` task has a [ready PR](#publish-the-github-pull-request) or is blocked, and at least one PR is ready. Run it again if a blocked task's PR becomes ready later.
 
-1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each `Plan and execute` or `Execute` branch with a ready PR, in task order, with `--no-ff`.
+1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each `Plan and execute`, `Execute`, or `Fix` branch with a ready PR, in task order, with `--no-ff`.
 2. Run the integration suite in that worktree.
 3. If tests fail, rerun them on the base branch alone. Report the ones that fail there too, but don't let them block. For the rest, rerun the failing tests on each task branch alone to find the branch responsible.
 4. Fix the failure on that task branch only, without pulling in another task's commits, so each PR stays independent. Run the task's own checks, commit, push to update its PR, then rebuild the integration worktree and rerun the suite.
@@ -130,7 +141,7 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 
 With an integration suite, also return one batch-level integration result: pass or fail, the merged branches, the worktree path, and any failing tests or conflicts.
 
-A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute` or `Execute` and, with an integration suite, the integration check has passed, `REPORT.md` has been written and reported for `Investigate`, or the runnable playground has been verified and delivered for `Playground`.
+A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute`, `Execute`, or `Fix` and, with an integration suite, the integration check has passed, `REPORT.md` has been written and reported for `Investigate`, or the runnable playground has been verified and delivered for `Playground`.
 
 ## Plannotator Inbox
 
