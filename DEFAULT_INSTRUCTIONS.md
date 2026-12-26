@@ -8,17 +8,36 @@
 - Be thorough
 - Write the minimal amount of code and text that preserves clarity, readability, and maintainability ("minimal" does NOT mean that you should leave dead or redundant code after changes and refactoring)
 - Ask clarifying questions when ambiguities arise
-- Log on INFO important events and log on DEBUG events that may be useful for debugging. Avoid logging on DEBUG events that are too noisy to be useful (use TRACE if available).
 - Spawn subagents with the same model and effort if possible (unless otherwise noted)
 - When generating user-facing strings, comments, test names, and documentation, always invoke the "fix-english" skill with current model but on MEDIUM effort.
-- Present alternative options if there may be better ones
-- Present cutting-edge choices if any
 - Use the self-review skill to perform reviews and do not prompt me about this
-- Prefer CSS Grid and Flexbox for layout.
+
+# AGENT DOCUMENTATION
+
+Do not update documentation after every task.
+
+Add or modify instructions only when you discover:
+- A durable, non-obvious repository constraint.
+- A recurring mistake that documentation can prevent.
+- A required workflow that has changed.
+- An existing instruction that is incorrect.
+
+Before adding a rule, check whether an existing rule can be
+updated, consolidated, or removed.
+
+Never record:
+- Task history or implementation summaries.
+- Temporary workarounds without lasting relevance.
+- Generic best practices.
+- Information easily discoverable from code.
+- Duplicate instructions.
+
+Prefer improving existing documentation over creating new files.
+If no durable knowledge was gained, make no documentation changes.
 
 # PULL REQUESTS
 - When creating a PR, use the output of "explain-like-i-am-five" skill
-- Must always be titled as "# Description"
+- The body of the PR should start with "# Description"
 
 # TESTS
 - Use test-driven Development with strict red-green-refactor cycle using integration tests. Do not trigger TDD for documentation-only, configuration-only changes, or front-end-facing code.
