@@ -37,7 +37,8 @@ Derive each task's slug from its description and any plan it names: a short summ
 1. For each task, create a worktree at `<worktree folder>/<slug>` from the local base branch, on branch `<slug>`. If that folder or branch already exists, preserve it and ask through the Inbox whether to reuse it or choose another slug. Before reusing a worktree, verify it belongs to the repository and is on that task's branch. Read the repository's instructions inside each worktree and apply the caller's repository instructions before working on the task.
 2. Handle tasks independently. The coordinator owns the batch and the user conversation, and any workers return decisions, blockers, and results to the coordinator with the task's name and slug.
 3. Read the description and any extra information or attachments the task needs, then carry out its goal: [Plan](#plan), [Plan and execute](#plan-and-execute), [Execute](#execute), [Fix](#fix), [Investigate](#investigate), or [Playground](#playground).
-4. Report each task's status through Plannotator along with its worktree path and any plan, report, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
+4. If the finished task has code changes, commit them and [publish the PR](#publish-the-github-pull-request). A plan or `REPORT.md` alone doesn't count as a code change.
+5. Report each task's status through Plannotator along with its worktree path and any plan, report, playground, or implementation results. Leave worktrees available for the user and [return results](#results) to the caller.
 
 ## Other plans
 
@@ -63,7 +64,10 @@ execution:
     after_each_group: false
     entire_plan: true
     skill: self-review
+    auto_fix_min_severity: medium
 ```
+
+When the caller gave an integration suite, skip Flow's full test suite run; the [integration check](#integration-check) covers it.
 
 Keep the plan in place as baseline material for execution. Commit only changes made while executing the plan, then [publish the PR](#publish-the-github-pull-request). If an independent reviewer is unavailable, run `self-review` in the executing agent and report who performed the review. If the skill itself is unavailable, report the blocker through the Inbox. Route required execution decisions through the Inbox, including how to handle any unrelated pre-existing worktree changes.
 
@@ -93,7 +97,7 @@ Leave `REPORT.md` uncommitted in the worktree. Don't commit, push, or open a PR 
 
 ## Playground
 
-Create only a runnable playground for the purpose described in the task. For a UI playground, follow the playground conventions in the repository or the caller's repository instructions. If the purpose is vague, clarify it through the Inbox before building. Verify that the playground opens or runs, then give the user its path and how to try it.
+Create only a runnable playground for the purpose described in the task. For a UI playground, follow the playground conventions in the repository or the caller's repository instructions. If the purpose is vague, clarify it through the Inbox before building. Verify that the playground opens or runs, commit it, and [publish the PR](#publish-the-github-pull-request). Then give the user its path and how to try it.
 
 ## Publish the GitHub pull request
 
@@ -101,9 +105,9 @@ Once the task's work is committed and any checks and reviews are complete, check
 
 Use a short title that describes the task's goal. Include these sections in the PR body in order.
 
-- **Goal** — A short description of what the change accomplishes.
+- **Summary** — The output of the `explain-like-i-am-five` skill, invoked in the task's worktree with the branch's diff against the base branch as context.
 - **Source** — A link to the task's source, only when the caller gave one.
-- **Plan** — The full Markdown of the plan that was run, copied verbatim so it renders in the PR body. For `Fix`, replace this section with **Changes**: what the investigation found and what changed.
+- **Plan** — The full Markdown of the plan that was run, copied verbatim so it renders in the PR body. Omit this section when no plan was run.
 
 When using `gh`, pass the body with `--body-file`.
 
@@ -111,15 +115,15 @@ When using `gh`, pass the body with `--body-file`.
 
 After opening or updating the PR, check GitHub for merge conflicts. If GitHub is still calculating, retry the check and report a blocker if the result remains unknown. If there are conflicts, fetch the current PR base and attempt a merge into the task branch while preserving existing work. Resolve conflicts when the intended combined behavior is clear. Run affected checks before committing and pushing the resolution, then confirm on GitHub that the conflicts are gone.
 
-If the resolution is unclear or risky, abort any in-progress merge from this attempt and leave the PR open. Add a warning at the top of its description, before **Goal**, naming the affected files and explaining why the conflict needs human review. Remove the warning once GitHub confirms the PR has no merge conflicts.
+If the resolution is unclear or risky, abort any in-progress merge from this attempt and leave the PR open. Add a warning at the top of its description, before **Summary**, naming the affected files and explaining why the conflict needs human review. Remove the warning once GitHub confirms the PR has no merge conflicts.
 
 Report the PR URL through Plannotator and send any publishing blockers to the Inbox. A PR is ready once it is published and confirmed free of merge conflicts.
 
 ## Integration check
 
-Run this only when the caller gave an integration suite. Start the check once every `Plan and execute`, `Execute`, or `Fix` task has a [ready PR](#publish-the-github-pull-request) or is blocked, and at least one PR is ready. Run it again if a blocked task's PR becomes ready later.
+Run this only when the caller gave an integration suite. Start the check once every task is blocked, has a [ready PR](#publish-the-github-pull-request), or finished without code changes, and at least one PR is ready. Run it again if a blocked task's PR becomes ready later.
 
-1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each `Plan and execute`, `Execute`, or `Fix` branch with a ready PR, in task order, with `--no-ff`.
+1. Fetch the remote, then create a worktree at `<worktree folder>/integration-<timestamp>` on a branch of the same name, from the remote base branch. Apply the caller's repository instructions. Merge each task branch with a ready PR, in task order, with `--no-ff`.
 2. Run the integration suite in that worktree.
 3. If tests fail, rerun them on the base branch alone. Report the ones that fail there too, but don't let them block. For the rest, rerun the failing tests on each task branch alone to find the branch responsible.
 4. Fix the failure on that task branch only, without pulling in another task's commits, so each PR stays independent. Run the task's own checks, commit, push to update its PR, then rebuild the integration worktree and rerun the suite.
@@ -141,7 +145,7 @@ Return each task's result to the caller as soon as it is completed or blocked, a
 
 With an integration suite, also return one batch-level integration result: pass or fail, the merged branches, the worktree path, and any failing tests or conflicts.
 
-A task is completed when the plan has been delivered for `Plan`, the PR is ready and reported for `Plan and execute`, `Execute`, or `Fix` and, with an integration suite, the integration check has passed, `REPORT.md` has been written and reported for `Investigate`, or the runnable playground has been verified and delivered for `Playground`.
+A task is completed when the plan has been delivered for `Plan`, `REPORT.md` has been written and reported for `Investigate`, the runnable playground has been verified and delivered for `Playground`, or the work is done for `Plan and execute`, `Execute`, or `Fix`. A task with code changes also needs its PR ready and reported and, with an integration suite, the integration check passed.
 
 ## Plannotator Inbox
 

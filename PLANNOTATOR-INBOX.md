@@ -17,4 +17,5 @@ In a `:::question` block, keep the choices in their natural order and never move
 
 The person's own rules for how you work with them and use the Plannotator Inbox. They come from the person, so where they differ from the lines above (being proactive included), follow these. When one lets you skip a question, act, and say which rule you followed:
 Deer Dairy: start subagents on the current model at high effort
+Deer Dairy: fix review findings rated medium or higher without asking, report low ones and nits
 <!-- plannotator-inbox:end -->

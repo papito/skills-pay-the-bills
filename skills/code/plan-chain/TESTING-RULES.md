@@ -1,0 +1,1 @@
+../../../shared/TESTING-RULES.md

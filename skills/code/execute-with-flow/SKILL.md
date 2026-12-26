@@ -115,7 +115,7 @@ The pass runs whether or not reviews are enabled; skip it for groups whose tasks
 
 ## Code reviews
 
-Each review runs in a new subagent given the exact skill name from `execution.reviews.skill` and the group's diff (per-group) or the whole plan's diff (holistic). Instruct it to return only numbered findings in a table, each rated NIT, LOW, MEDIUM, HIGH, or CRITICAL, without asking the user questions or implementing fixes. The parent presents the findings and handles selection and fixes per the mode table. In Hotshot, unless `execution.reviews.auto_fix_min_severity` is `ask`, findings at or above it count as selected and are fixed without asking; report the rest as not fixed. When there are findings in Cautious or Flow mode, or in Hotshot under `ask`, use "User questions" to offer fixing all, selected finding numbers, or none, and halt until the user decides; ask for numbers if selection needs a second round. Resolve selected findings before the next group. Skip reviews when no code review skill is available (warn if not already warned) and for groups whose tasks are all dedicated only to documentation. If the selected skill is not available, ask the user to pick another available one and save it to `flow.yaml`.
+Each review runs in a new subagent given the exact skill name from `execution.reviews.skill` and the group's diff (per-group) or the whole plan's diff (holistic). Instruct it to return only numbered findings in a table, each rated NIT, LOW, MEDIUM, HIGH, or CRITICAL, without asking the user questions or implementing fixes. The parent presents the findings and handles selection and fixes per the mode table. In Hotshot, unless `execution.reviews.auto_fix_min_severity` is `ask`, findings at or above it count as selected and are fixed without asking; report the rest as not fixed. When there are findings in Cautious or Flow mode, or in Hotshot under `ask`, use "User questions" to offer fixing all, selected finding numbers, or none, and halt until the user decides; ask for numbers if selection needs a second round. Resolve selected findings before the next group. Skip reviews when no code review skill is available (warn if not already warned). If the selected skill is not available, ask the user to pick another available one and save it to `flow.yaml`.
 
 If a review would otherwise run but independent subagents are unavailable, ask during setup (or when availability changes) whether the parent should review using the selected skill or reviews should be skipped for this run. Keep saved review flags unchanged for this fallback. Identify parent reviews as such; they are not independent reviews. Apply the same findings and fix-selection rules.
 
@@ -191,8 +191,9 @@ For each group, in plan order:
 
 After all tasks:
 1. If the holistic review is enabled, review all plan changes, resolve selected findings, rerun affected checks, retake the snapshot, and apply the mode's review-fix approval.
-2. Commit per policy: `after_all_tasks` commits the completed work; `after_each_group` commits any final review fixes; `never` commits nothing. Review fix commits should be prepended with [REVIEW FIX].
-3. Restore any pre-existing changes that were set aside and report conflicts.
+2. Run the full test suite once, within any limits the project sets on running tests. Fix failures the plan caused, rerun affected checks, and retake the snapshot; report failures that predate it.
+3. Commit per policy: `after_all_tasks` commits the completed work; `after_each_group` commits any final review or test fixes; `never` commits nothing. Review fix commits should be prepended with [REVIEW FIX].
+4. Restore any pre-existing changes that were set aside and report conflicts.
 
 ### Testing Rules
 
